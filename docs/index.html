@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nymph Installer - Nymphs Mod Installer</title>
+  <meta name="description" content="Nymph Installer is a fork of Nolvus Dashboard for mod lists from Nymph Nerds (nymphnerds.com).">
+  <link rel="icon" href="assets/icon.ico">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="assets/logo.jpg" alt="Nymphs Mod Installer">
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#changes">What changed</a>
+      <a href="#programs">Programs</a>
+      <a href="#status">Status</a>
+      <a class="nav-cta" href="https://nymphnerds.com/" target="_blank" rel="noopener">Nymph Nerds</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Nymphs Mod Installer</p>
+        <h1>Nymph Installer</h1>
+        <p class="lead">A fork of Nolvus Dashboard for mod lists from <strong>Nymph Nerds</strong>. It uses your nymphnerds.com account, the site mod files, and the same install flow.</p>
+        <div class="buttons">
+          <a class="btn primary" href="https://nymphnerds.com/" target="_blank" rel="noopener">Open nymphnerds.com</a>
+          <a class="btn" href="#changes">See fork changes</a>
+        </div>
+        <p class="note">Windows desktop app. Fork of Nolvus Dashboard v4.0.5. GNU GPL v3.</p>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/splash.jpg" alt="Nymphs Mod Installer splash screen: red-haired nymph crest with green leaves and the text NYMPHS MOD INSTALLER.">
+      </figure>
+    </section>
+
+    <section id="changes" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Fork changes</p>
+        <h2>What is different from Nolvus Dashboard</h2>
+        <p class="sub">These are the changes in this fork. The install flow and the package format are the same.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>New name and look</h3>
+          <p>The app is now <strong>Nymph Installer</strong> (Nymphs Mod Installer). It has a new icon, splash screen, and background art. Screen titles, messages, and help links point to nymphnerds.com.</p>
+        </article>
+
+        <article class="card">
+          <span class="num">02</span>
+          <h3>New program names</h3>
+          <p>The programs are renamed: <code>NymphInstaller.exe</code>, <code>NymphUpdater.exe</code>, and <code>NymphLauncher.exe</code>. Internal library names stay the same, so Nolvus packages still load.</p>
+        </article>
+
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Nymph Nerds account sign-in</h3>
+          <p>The Settings page has a sign-in block for your nymphnerds.com account (email or username and password). The session cookie and the optional installer token are stored encrypted in <code>NymphInstaller.ini</code>.</p>
+        </article>
+
+        <article class="card">
+          <span class="num">04</span>
+          <h3>Site downloads with your session</h3>
+          <p>Downloads from nymphnerds.com and its subdomains send your session cookie or token. Other hosts get no credentials. If the site refuses the session or sends a login page, the installer signs in again one time.</p>
+        </article>
+
+        <article class="card">
+          <span class="num">05</span>
+          <h3>Site address and API in the INI</h3>
+          <p><code>SiteUrl</code>, <code>ApiUrl</code>, and <code>Version</code> come from <code>NymphInstaller.ini</code>. Defaults are <code>https://nymphnerds.com/</code> and <code>v1</code>. The installer uses the same API routes as Nolvus Dashboard (for example <code>getnolvusversions</code> and <code>getlatestpackage</code>).</p>
+        </article>
+
+        <article class="card">
+          <span class="num">06</span>
+          <h3>Download manifest support</h3>
+          <p>The installer reads <code>downloads/manifest.json</code> from the site. It finds each mod file by name and size and uses the links in the manifest (<code>url</code>, <code>urls</code>, <code>mirror</code>, <code>mirrorUrl</code>). If one link fails, it tries the next link.</p>
+        </article>
+
+        <article class="card">
+          <span class="num">07</span>
+          <h3>Safer wizard screens</h3>
+          <p>A list image that does not load no longer stops list selection. Empty or missing option lists show as "Not used". Option values are checked before use, and query text is encoded.</p>
+        </article>
+
+        <article class="card">
+          <span class="num">08</span>
+          <h3>Same install core</h3>
+          <p>Each list installs into its own instance, so several lists can sit side by side. It still uses <code>InstallPackage.xml</code> packages, Mod Organizer 2, stock game copy, and patches.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="programs" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Install folder</p>
+        <h2>Three programs</h2>
+      </div>
+      <div class="programs">
+        <div class="program">
+          <code>NymphInstaller.exe</code>
+          <p>The main app. Start this one to add, manage, and install mod lists.</p>
+        </div>
+        <div class="program">
+          <code>NymphUpdater.exe</code>
+          <p>Updates the installer. The installer starts it only when the site reports a newer version.</p>
+        </div>
+        <div class="program">
+          <code>NymphLauncher.exe</code>
+          <p>Started by Mod Organizer 2. It starts <code>skse64_loader.exe</code> in the game folder. If you start it by itself, it shows one message and closes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Current state</p>
+        <h2>Work in progress</h2>
+      </div>
+      <div class="callout">
+        <ul>
+          <li><strong>Site API:</strong> the installer calls <code>/api/v1/installer/*</code> on nymphnerds.com. Until the site serves these routes, the installer stops at the list screen with a 404 error.</li>
+          <li><strong>WILD list package:</strong> the WILD catalog entry (<code>nymphs-savage-world</code>) needs an <code>InstallPackage.xml</code> zip in its <code>InstallLink</code> before a full install can run.</li>
+          <li><strong>Contract for the site:</strong> the routes, parameters, and data shapes the installer expects are written in <code>INSTALLER_API_FOR_SITE.md</code> in the fork source folder.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.jpg" alt="">
+    <p>Nymph Installer is a fork of Nolvus Dashboard. Licensed under the <a href="LICENSE">GNU General Public License v3</a>.</p>
+    <p class="links">
+      <a href="https://nymphnerds.com/" target="_blank" rel="noopener">nymphnerds.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/CageTV/Nymph-Installer" target="_blank" rel="noopener">This site on GitHub</a>
+    </p>
+  </footer>
+</body>
+</html>
