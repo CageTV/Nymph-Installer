@@ -43,7 +43,7 @@ namespace Vcc.Nolvus.Package.Files
                 }
             }
         }
-        public int Size { get; set; }
+        public long Size { get; set; }
         public string DownloadLink { get; set; }
         public string MirrorDownloadLink { get; set; }
         public string CRC32 { get; set; }
@@ -74,7 +74,7 @@ namespace Vcc.Nolvus.Package.Files
         {
             Name = Node["Name"].InnerText;
             FileName = Node["FileName"].InnerText;
-            Size = System.Convert.ToInt32(Node["Size"].InnerText);
+            Size = System.Convert.ToInt64(Node["Size"].InnerText);
             Element = InstallableElement;            
             CRC32 = Node["CRC32"].InnerText;
             DownloadLink = ResolveDownloadLink(Node["DownloadLink"].InnerText);
