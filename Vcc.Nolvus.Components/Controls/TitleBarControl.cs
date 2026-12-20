@@ -116,6 +116,17 @@ namespace Vcc.Nolvus.Components.Controls
             ToolTip.SetToolTip(SettingsBox, "Global settings");
         }
 
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+
+            // Thin Nymph orange line under the title bar.
+            using (var brush = new SolidBrush(NymphTheme.Orange))
+            {
+                e.Graphics.FillRectangle(brush, 0, Height - 2, Width, 2);
+            }
+        }
+
         public void EnableSettings()
         {
             _SettingsEnabled = true;

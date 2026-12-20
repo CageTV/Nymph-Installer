@@ -16,12 +16,22 @@ using Vcc.Nolvus.Core.Services;
 using Vcc.Nolvus.Core.Enums;
 using Vcc.Nolvus.Dashboard.Core;
 using Vcc.Nolvus.Dashboard.Forms;
+using Vcc.Nolvus.Services.Globals;
+using Vcc.Nolvus.Browser.Forms;
+using Vcc.Nolvus.NexusApi;
+using Vcc.Nolvus.NexusApi.Responses;
+using Vcc.Nolvus.NexusApi.SSO;
+using Vcc.Nolvus.NexusApi.SSO.Events;
 using Syncfusion.Windows.Forms.Tools;
 
 namespace Vcc.Nolvus.Dashboard.Frames.Settings
 {
     public partial class GlobalSettingsFrame : DashboardFrame
     {
+        private const string DefaultNexusUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.75 Safari/537.36";
+        private NexusSSOManager NexusSSOManager;
+        private bool NexusAuthActive = false;
+
         public GlobalSettingsFrame()
         {
             InitializeComponent();
@@ -84,6 +94,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Settings
                 TxtBxSiteEmail.Text = ServiceSingleton.Globals.SiteEmail;
                 TxtBxSitePassword.Text = ServiceSingleton.Globals.SitePassword;
                 UpdateSiteStatus();
+                UpdateNexusStatus();
 
                 PnlMessage.BackColor = Color.FromArgb(92, 184, 92);
                 PicBox.Image = Properties.Resources.Info;
@@ -196,6 +207,245 @@ namespace Vcc.Nolvus.Dashboard.Frames.Settings
             {
                 LblSiteStatus.ForeColor = Color.Gray;
                 LblSiteStatus.Text = "Not signed in.";
+            }
+        }
+
+        private static string NexusAccountType(Validate Info)
+        {
+            return Info.IsPremium ? "Premium" : (Info.IsSupporter ? "Supporter" : "Default");
+        }
+
+        private void UpdateNexusStatus()
+        {
+            string Key = string.Empty;
+
+            try
+            {
+                Key = ServiceSingleton.Globals.NexusApiKey;
+            }
+            catch
+            {
+            }
+
+            Validate Info = ApiManager.AccountInfo;
+
+            if (!string.IsNullOrWhiteSpace(Key) && Info != null)
+            {
+                LblNexusStatus.ForeColor = Color.FromArgb(92, 184, 92);
+                LblNexusStatus.Text = "Signed in as " + Info.Name + " (" + NexusAccountType(Info) + ").";
+            }
+            else
+            {
+                LblNexusStatus.ForeColor = Color.Gray;
+                LblNexusStatus.Text = "Not signed in.";
+            }
+        }
+
+        private void SetNexusStatus(string Text, bool Error)
+        {
+            if (InvokeRequired)
+            {
+                Invoke((Action<string, bool>)SetNexusStatus, Text, Error);
+                return;
+            }
+
+            LblNexusStatus.ForeColor = Error ? Color.FromArgb(217, 83, 79) : Color.FromArgb(92, 184, 92);
+            LblNexusStatus.Text = Text;
+        }
+
+        private void ChangeNexusButtonText(string Text)
+        {
+            if (InvokeRequired)
+            {
+                Invoke((Action<string>)ChangeNexusButtonText, Text);
+                return;
+            }
+
+            BtnNexusSignIn.Text = Text;
+        }
+
+        private void ToggleNexusAuthButton(bool Active)
+        {
+            if (InvokeRequired)
+            {
+                Invoke((Action<bool>)ToggleNexusAuthButton, Active);
+                return;
+            }
+
+            BtnNexusSignIn.Enabled = Active;
+        }
+
+        private void CreateNexusSSOManager()
+        {
+            NexusSSOManager = new NexusSSOManager(new NexusSSOSettings()
+            {
+                Browser = () => { return Invoke((Func<IBrowserInstance>)(() => { return new BrowserWindow(); })) as IBrowserInstance; }
+            });
+
+            NexusSSOManager.OnAuthenticating += NexusSSOManager_OnAuthenticating;
+            NexusSSOManager.OnAuthenticated += NexusSSOManager_OnAuthenticated;
+            NexusSSOManager.OnRequestError += NexusSSOManager_OnRequestError;
+            NexusSSOManager.OnBrowserClosed += NexusSSOManager_OnBrowserClosed;
+        }
+
+        private void NexusSSOManager_OnBrowserClosed(object sender, EventArgs EventArgs)
+        {
+            if (!NexusAuthActive)
+            {
+                return;
+            }
+
+            NexusAuthActive = false;
+            ChangeNexusButtonText("Sign in with Nexus");
+            ToggleNexusAuthButton(true);
+        }
+
+        private void NexusSSOManager_OnAuthenticating(object sender, AuthenticatingEventArgs EventArgs)
+        {
+            ChangeNexusButtonText("Authenticating in browser...");
+        }
+
+        private void NexusSSOManager_OnRequestError(object sender, RequestErrorEventArgs EventArgs)
+        {
+            if (!NexusAuthActive)
+            {
+                return;
+            }
+
+            NexusAuthActive = false;
+            ChangeNexusButtonText("Sign in with Nexus");
+            ToggleNexusAuthButton(true);
+            SetNexusStatus("Sign in failed.", true);
+            NolvusMessageBox.ShowMessage("Nexus account", "Nexus sign-in failed : " + EventArgs.Message, MessageBoxType.Error);
+        }
+
+        private async void NexusSSOManager_OnAuthenticated(object sender, AuthenticationEventArgs EventArgs)
+        {
+            NexusAuthActive = false;
+
+            string NewKey = EventArgs.ApiKey;
+            string OldKey = string.Empty;
+            string UserAgent = DefaultNexusUserAgent;
+
+            try
+            {
+                OldKey = ServiceSingleton.Globals.NexusApiKey;
+                string ConfiguredUserAgent = ServiceSingleton.Globals.NexusUserAgent;
+
+                if (!string.IsNullOrWhiteSpace(ConfiguredUserAgent))
+                {
+                    UserAgent = ConfiguredUserAgent;
+                }
+                else
+                {
+                    ServiceSingleton.Settings.StoreIniValue(GlobalsService.NexusSection, GlobalsService.UserAgent, UserAgent);
+                }
+            }
+            catch
+            {
+            }
+
+            ChangeNexusButtonText("Checking Nexus account...");
+            ToggleNexusAuthButton(false);
+
+            try
+            {
+                Validate Info = await Task.Run(() =>
+                {
+                    ApiManager.Init(NewKey, UserAgent, ServiceSingleton.Folders.NexusCacheDirectory);
+                    return ApiManager.AccountInfo;
+                });
+
+                ServiceSingleton.Settings.StoreIniValue(GlobalsService.NexusSection, GlobalsService.ApiKey, NewKey);
+                SettingsCache.NexusApiKey = NewKey;
+
+                ServiceSingleton.Dashboard.TitleInfo(Info.Name);
+                ServiceSingleton.Dashboard.NexusAccount(Info.Name);
+                ServiceSingleton.Dashboard.AccountType("(" + NexusAccountType(Info) + ")");
+
+                SetNexusStatus("Signed in as " + Info.Name + " (" + NexusAccountType(Info) + ").", false);
+                NolvusMessageBox.ShowMessage("Nexus account", "Signed in as " + Info.Name + ".", MessageBoxType.Info);
+            }
+            catch (Exception ex)
+            {
+                try
+                {
+                    if (!string.IsNullOrWhiteSpace(OldKey))
+                    {
+                        ApiManager.Init(OldKey, UserAgent, ServiceSingleton.Folders.NexusCacheDirectory);
+                    }
+                    else
+                    {
+                        ApiManager.Reset();
+                    }
+                }
+                catch
+                {
+                    ApiManager.Reset();
+                }
+
+                SetNexusStatus("Sign in failed.", true);
+                NolvusMessageBox.ShowMessage("Nexus account", "Sign in failed : " + ex.Message, MessageBoxType.Error);
+            }
+            finally
+            {
+                ChangeNexusButtonText("Sign in with Nexus");
+                ToggleNexusAuthButton(true);
+            }
+        }
+
+        private async void BtnNexusSignIn_Click(object sender, EventArgs e)
+        {
+            NexusAuthActive = true;
+            ChangeNexusButtonText("Opening Nexus sign-in...");
+            ToggleNexusAuthButton(false);
+
+            CreateNexusSSOManager();
+
+            await NexusSSOManager.Connect();
+            await NexusSSOManager.Authenticate();
+        }
+
+        private void BtnNexusSignOut_Click(object sender, EventArgs e)
+        {
+            string Key = string.Empty;
+
+            try
+            {
+                Key = ServiceSingleton.Globals.NexusApiKey;
+            }
+            catch
+            {
+            }
+
+            if (string.IsNullOrWhiteSpace(Key) && ApiManager.AccountInfo == null)
+            {
+                UpdateNexusStatus();
+                NolvusMessageBox.ShowMessage("Nexus account", "Not signed in.", MessageBoxType.Info);
+                return;
+            }
+
+            if (NolvusMessageBox.ShowConfirmation("Nexus account", "Sign out of the Nexus account? Lists and downloads that need a Nexus login will stop until you sign in again.") != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                ServiceSingleton.Settings.StoreIniValue(GlobalsService.NexusSection, GlobalsService.ApiKey, string.Empty);
+                SettingsCache.NexusApiKey = string.Empty;
+                ApiManager.Reset();
+
+                ServiceSingleton.Dashboard.TitleInfo("Not logged");
+                ServiceSingleton.Dashboard.NexusAccount(string.Empty);
+                ServiceSingleton.Dashboard.AccountType(string.Empty);
+
+                UpdateNexusStatus();
+                NolvusMessageBox.ShowMessage("Nexus account", "Signed out.", MessageBoxType.Info);
+            }
+            catch (Exception ex)
+            {
+                NolvusMessageBox.ShowMessage("Error", "Unable to sign out : " + ex.Message, MessageBoxType.Error);
             }
         }
 

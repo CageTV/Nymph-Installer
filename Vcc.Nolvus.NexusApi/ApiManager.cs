@@ -40,6 +40,13 @@ namespace Vcc.Nolvus.NexusApi
             _validate = _client.ValidateAsync().Result;            
         }
 
+        public static void Reset()
+        {
+            _client = null;
+            _validate = null;
+            _throttle = null;
+        }
+
         public static void GetMod(string domain, int modId, Action<Mod> doAfter)
         {
             var file = Path.Combine(_cache, $"mod_{domain}_{modId}.json");

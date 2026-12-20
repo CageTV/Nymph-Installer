@@ -17,6 +17,7 @@ using Vcc.Nolvus.Core.Enums;
 using Vcc.Nolvus.Core.Misc;
 using Vcc.Nolvus.Core.Services;
 using Vcc.Nolvus.Core.Frames;
+using Vcc.Nolvus.Components;
 using Vcc.Nolvus.Dashboard.Forms;
 using Vcc.Nolvus.Dashboard.Frames;
 using Vcc.Nolvus.Dashboard.Frames.Installer;
@@ -103,11 +104,11 @@ namespace Vcc.Nolvus.Dashboard.Controls
 
             if (LblStatus.Text == "Installed")
             {
-                LblStatus.ForeColor = Color.Orange;
+                LblStatus.ForeColor = NymphTheme.Orange;
             }
             else if (LblStatus.Text.Contains("New version available"))
             {
-                LblStatus.ForeColor = Color.Orange;
+                LblStatus.ForeColor = NymphTheme.Orange;
                 BtnUpdate.Visible = true;
             }
         }

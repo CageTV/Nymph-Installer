@@ -98,8 +98,8 @@ namespace Vcc.Nolvus.Components.Controls
                                                e.Bounds,
                                                e.Index,
                                                e.State ^ DrawItemState.Selected,
-                                               Color.FromArgb(54, 54, 54),
-                                               Color.FromArgb(204, 122, 0));
+                                               NymphTheme.Background,
+                                               NymphTheme.Orange);
                                                 
             }            
 

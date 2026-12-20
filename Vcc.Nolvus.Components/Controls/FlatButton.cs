@@ -12,8 +12,8 @@ namespace Vcc.Nolvus.Components.Controls
     {
         public FlatButton()
         {
-            BackColor = Color.FromArgb(54, 54, 54);
-            ForeColor = Color.Orange;
+            BackColor = NymphTheme.Background;
+            ForeColor = NymphTheme.Orange;
             Font = new Font("Segoe UI Semibold", 9);
             CurrentBackColor = BackColor;
             CurrentForeColor = ForeColor;
@@ -29,14 +29,14 @@ namespace Vcc.Nolvus.Components.Controls
             set { onHoverBackColor = value; Invalidate(); }
         }
 
-        private Color _BorderColor = Color.White;
+        private Color _BorderColor = NymphTheme.Orange;
         public Color BorderColor
         {
             get { return _BorderColor; }
             set { _BorderColor = value; Invalidate(); }
         }
 
-        private Color _ForeColor = Color.Orange;
+        private Color _ForeColor = NymphTheme.Orange;
         public new Color ForeColor
         {
             get { return _ForeColor; }
@@ -96,13 +96,13 @@ namespace Vcc.Nolvus.Components.Controls
             base.OnPaint(pevent);
             pevent.Graphics.FillRectangle(new SolidBrush(CurrentBackColor), 0, 0, Width, Height);
 
-            Pen blackPen = new Pen(BorderColor, 1);            
-
-            // Create rectangle.
-            Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
-
-            // Draw rectangle to screen.
-            pevent.Graphics.DrawRectangle(blackPen, rect);
+            // Gray is the old neutral border. Show the Nymph orange on buttons instead.
+            Color borderColor = BorderColor == Color.Gray ? NymphTheme.Orange : BorderColor;
+            using (Pen borderPen = new Pen(borderColor, 1))
+            {
+                Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
+                pevent.Graphics.DrawRectangle(borderPen, rect);
+            }
 
             TextFormatFlags flags = TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter;
             TextRenderer.DrawText(pevent.Graphics, Text, Font, new Point(Width + 3, Height / 2), ForeColor, flags);

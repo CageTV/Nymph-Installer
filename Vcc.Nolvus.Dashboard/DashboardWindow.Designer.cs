@@ -176,11 +176,11 @@
             this.ProgressBar.CanOverrideStyle = true;
             this.ProgressBar.CustomText = null;
             this.ProgressBar.CustomWaitingRender = false;
-            this.ProgressBar.ForeColor = System.Drawing.Color.Orange;
+            this.ProgressBar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(122)))), ((int)(((byte)(48)))));
             this.ProgressBar.ForegroundImage = null;
             this.ProgressBar.ForeSegments = false;
-            this.ProgressBar.GradientEndColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(165)))), ((int)(((byte)(220)))));
-            this.ProgressBar.GradientStartColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(165)))), ((int)(((byte)(220)))));
+            this.ProgressBar.GradientEndColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(122)))), ((int)(((byte)(48)))));
+            this.ProgressBar.GradientStartColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(122)))), ((int)(((byte)(48)))));
             this.ProgressBar.Location = new System.Drawing.Point(5, 6);
             this.ProgressBar.MultipleColors = new System.Drawing.Color[] {
         System.Drawing.Color.Empty};

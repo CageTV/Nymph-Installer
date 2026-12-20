@@ -12,6 +12,7 @@ using Vcc.Nolvus.Core.Services;
 using Vcc.Nolvus.Instance.Core;
 using Vcc.Nolvus.Dashboard.Core;
 using Vcc.Nolvus.Dashboard.Forms;
+using Vcc.Nolvus.Dashboard.Frames.Builder;
 using Vcc.Nolvus.Dashboard.Frames.Instance;
 using System.Threading.Tasks;
 
@@ -236,6 +237,16 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
         private void BtnCancel_Click(object sender, EventArgs e)
         {
             ServiceSingleton.Dashboard.LoadFrame<InstancesFrame>();
+        }
+
+        private async void BtnListBuilder_Click(object sender, EventArgs e)
+        {
+            await ServiceSingleton.Dashboard.LoadFrameAsync<ListBuilderFrame>();
+        }
+
+        private async void BtnWabbajack_Click(object sender, EventArgs e)
+        {
+            await ServiceSingleton.Dashboard.LoadFrameAsync<WabbajackInstallFrame>();
         }
 
         private async void NolvusListBox_SelectedIndexChanged(object sender, EventArgs e)

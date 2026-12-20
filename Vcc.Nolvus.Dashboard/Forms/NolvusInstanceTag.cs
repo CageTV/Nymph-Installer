@@ -13,6 +13,7 @@ using System.Windows.Forms;
 using Syncfusion.WinForms.Controls;
 using Syncfusion.Windows.Forms;
 using Syncfusion.Windows.Forms.Tools;
+using Vcc.Nolvus.Components;
 using Vcc.Nolvus.Components.Controls;
 using Vcc.Nolvus.Core.Enums;
 using Vcc.Nolvus.Core.Services;
@@ -27,14 +28,14 @@ namespace Vcc.Nolvus.Dashboard.Forms
             InitializeComponent();
 
             SkinManager.SetVisualStyle(this, "Office2016Black");
-            this.Style.TitleBar.MaximizeButtonHoverBackColor = Color.DarkOrange;
-            this.Style.TitleBar.MinimizeButtonHoverBackColor = Color.DarkOrange;
-            this.Style.TitleBar.HelpButtonHoverBackColor = Color.DarkOrange;
-            this.Style.TitleBar.CloseButtonHoverBackColor = Color.DarkOrange;
-            this.Style.TitleBar.MaximizeButtonPressedBackColor = Color.DarkOrange;
-            this.Style.TitleBar.MinimizeButtonPressedBackColor = Color.DarkOrange;
-            this.Style.TitleBar.HelpButtonPressedBackColor = Color.DarkOrange;
-            this.Style.TitleBar.CloseButtonPressedBackColor = Color.DarkOrange;
+            this.Style.TitleBar.MaximizeButtonHoverBackColor = NymphTheme.Orange;
+            this.Style.TitleBar.MinimizeButtonHoverBackColor = NymphTheme.Orange;
+            this.Style.TitleBar.HelpButtonHoverBackColor = NymphTheme.Orange;
+            this.Style.TitleBar.CloseButtonHoverBackColor = NymphTheme.Orange;
+            this.Style.TitleBar.MaximizeButtonPressedBackColor = NymphTheme.Orange;
+            this.Style.TitleBar.MinimizeButtonPressedBackColor = NymphTheme.Orange;
+            this.Style.TitleBar.HelpButtonPressedBackColor = NymphTheme.Orange;
+            this.Style.TitleBar.CloseButtonPressedBackColor = NymphTheme.Orange;
 
             this.Style.TitleBar.BackColor = Color.FromArgb(54, 54, 54);
             this.Style.TitleBar.IconBackColor = Color.FromArgb(54, 54, 54);

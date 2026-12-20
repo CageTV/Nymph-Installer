@@ -72,6 +72,12 @@
             this.BtnSiteSignIn = new Vcc.Nolvus.Components.Controls.FlatButton();
             this.BtnSiteSignOut = new Vcc.Nolvus.Components.Controls.FlatButton();
             this.LblSiteStatus = new System.Windows.Forms.Label();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.label10 = new System.Windows.Forms.Label();
+            this.LblNexusHint = new System.Windows.Forms.Label();
+            this.BtnNexusSignIn = new Vcc.Nolvus.Components.Controls.FlatButton();
+            this.BtnNexusSignOut = new Vcc.Nolvus.Components.Controls.FlatButton();
+            this.LblNexusStatus = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.PnlMessage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PicBox)).BeginInit();
@@ -80,6 +86,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.DrpDwnLstProcessCount)).BeginInit();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
+            this.panel5.SuspendLayout();
             this.SuspendLayout();
             // 
             // LblStepText
@@ -422,7 +429,7 @@
             this.panel3.Controls.Add(this.label3);
             this.panel3.Location = new System.Drawing.Point(8, 506);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1080, 148);
+            this.panel3.Size = new System.Drawing.Size(240, 148);
             this.panel3.TabIndex = 24;
             // 
             // label3
@@ -487,6 +494,82 @@
             this.BtnClearCache.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.BtnClearCache.UseVisualStyleBackColor = false;
             this.BtnClearCache.Click += new System.EventHandler(this.BtnClearCache_Click);
+            // 
+            // panel5
+            // 
+            this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel5.Controls.Add(this.LblNexusStatus);
+            this.panel5.Controls.Add(this.BtnNexusSignOut);
+            this.panel5.Controls.Add(this.BtnNexusSignIn);
+            this.panel5.Controls.Add(this.LblNexusHint);
+            this.panel5.Controls.Add(this.label10);
+            this.panel5.Location = new System.Drawing.Point(256, 506);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(832, 148);
+            this.panel5.TabIndex = 26;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.ForeColor = System.Drawing.Color.Orange;
+            this.label10.Location = new System.Drawing.Point(5, 5);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(118, 21);
+            this.label10.TabIndex = 75;
+            this.label10.Text = "Nexus Account";
+            // 
+            // LblNexusHint
+            // 
+            this.LblNexusHint.AutoSize = true;
+            this.LblNexusHint.ForeColor = System.Drawing.Color.White;
+            this.LblNexusHint.Location = new System.Drawing.Point(10, 38);
+            this.LblNexusHint.Name = "LblNexusHint";
+            this.LblNexusHint.Size = new System.Drawing.Size(530, 13);
+            this.LblNexusHint.TabIndex = 76;
+            this.LblNexusHint.Text = "Sign in with your Nexus account. Nexus Premium is needed for automatic downloads.";
+            // 
+            // BtnNexusSignIn
+            // 
+            this.BtnNexusSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnNexusSignIn.BorderColor = System.Drawing.Color.Gray;
+            this.BtnNexusSignIn.ForeColor = System.Drawing.Color.White;
+            this.BtnNexusSignIn.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
+            this.BtnNexusSignIn.Location = new System.Drawing.Point(10, 62);
+            this.BtnNexusSignIn.Name = "BtnNexusSignIn";
+            this.BtnNexusSignIn.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
+            this.BtnNexusSignIn.Size = new System.Drawing.Size(150, 34);
+            this.BtnNexusSignIn.TabIndex = 77;
+            this.BtnNexusSignIn.Text = "Sign in with Nexus";
+            this.BtnNexusSignIn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.BtnNexusSignIn.UseVisualStyleBackColor = false;
+            this.BtnNexusSignIn.Click += new System.EventHandler(this.BtnNexusSignIn_Click);
+            // 
+            // BtnNexusSignOut
+            // 
+            this.BtnNexusSignOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnNexusSignOut.BorderColor = System.Drawing.Color.Gray;
+            this.BtnNexusSignOut.ForeColor = System.Drawing.Color.White;
+            this.BtnNexusSignOut.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
+            this.BtnNexusSignOut.Location = new System.Drawing.Point(170, 62);
+            this.BtnNexusSignOut.Name = "BtnNexusSignOut";
+            this.BtnNexusSignOut.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
+            this.BtnNexusSignOut.Size = new System.Drawing.Size(94, 34);
+            this.BtnNexusSignOut.TabIndex = 78;
+            this.BtnNexusSignOut.Text = "Sign out";
+            this.BtnNexusSignOut.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.BtnNexusSignOut.UseVisualStyleBackColor = false;
+            this.BtnNexusSignOut.Click += new System.EventHandler(this.BtnNexusSignOut_Click);
+            // 
+            // LblNexusStatus
+            // 
+            this.LblNexusStatus.AutoSize = true;
+            this.LblNexusStatus.ForeColor = System.Drawing.Color.Gray;
+            this.LblNexusStatus.Location = new System.Drawing.Point(10, 110);
+            this.LblNexusStatus.Name = "LblNexusStatus";
+            this.LblNexusStatus.Size = new System.Drawing.Size(71, 13);
+            this.LblNexusStatus.TabIndex = 79;
+            this.LblNexusStatus.Text = "Not signed in.";
             // 
             // panel4
             // 
@@ -603,6 +686,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.Controls.Add(this.panel5);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
@@ -624,6 +708,8 @@
             this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
+            this.panel5.ResumeLayout(false);
+            this.panel5.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -670,5 +756,11 @@
         private Components.Controls.FlatButton BtnSiteSignIn;
         private Components.Controls.FlatButton BtnSiteSignOut;
         private System.Windows.Forms.Label LblSiteStatus;
+        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label LblNexusHint;
+        private Components.Controls.FlatButton BtnNexusSignIn;
+        private Components.Controls.FlatButton BtnNexusSignOut;
+        private System.Windows.Forms.Label LblNexusStatus;
     }
 }

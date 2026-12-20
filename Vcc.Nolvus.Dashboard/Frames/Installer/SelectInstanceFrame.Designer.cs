@@ -34,6 +34,8 @@
             this.label11 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.BtnContinue = new Vcc.Nolvus.Components.Controls.FlatButton();
+            this.BtnListBuilder = new Vcc.Nolvus.Components.Controls.FlatButton();
+            this.BtnWabbajack = new Vcc.Nolvus.Components.Controls.FlatButton();
             this.label4 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
@@ -69,6 +71,8 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel1.Controls.Add(this.label20);
+            this.panel1.Controls.Add(this.BtnListBuilder);
+            this.panel1.Controls.Add(this.BtnWabbajack);
             this.panel1.Controls.Add(this.BtnCancel);
             this.panel1.Controls.Add(this.label11);
             this.panel1.Controls.Add(this.label5);
@@ -132,6 +136,38 @@
             this.BtnContinue.Text = "Continue";
             this.BtnContinue.UseVisualStyleBackColor = false;
             this.BtnContinue.Click += new System.EventHandler(this.BtnContinue_Click);
+            // 
+            // BtnListBuilder
+            // 
+            this.BtnListBuilder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.BtnListBuilder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnListBuilder.BorderColor = System.Drawing.Color.Gray;
+            this.BtnListBuilder.ForeColor = System.Drawing.Color.White;
+            this.BtnListBuilder.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
+            this.BtnListBuilder.Location = new System.Drawing.Point(8, 631);
+            this.BtnListBuilder.Name = "BtnListBuilder";
+            this.BtnListBuilder.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
+            this.BtnListBuilder.Size = new System.Drawing.Size(100, 40);
+            this.BtnListBuilder.TabIndex = 5;
+            this.BtnListBuilder.Text = "List Builder";
+            this.BtnListBuilder.UseVisualStyleBackColor = false;
+            this.BtnListBuilder.Click += new System.EventHandler(this.BtnListBuilder_Click);
+            // 
+            // BtnWabbajack
+            // 
+            this.BtnWabbajack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.BtnWabbajack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnWabbajack.BorderColor = System.Drawing.Color.Gray;
+            this.BtnWabbajack.ForeColor = System.Drawing.Color.White;
+            this.BtnWabbajack.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
+            this.BtnWabbajack.Location = new System.Drawing.Point(8, 585);
+            this.BtnWabbajack.Name = "BtnWabbajack";
+            this.BtnWabbajack.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
+            this.BtnWabbajack.Size = new System.Drawing.Size(100, 40);
+            this.BtnWabbajack.TabIndex = 6;
+            this.BtnWabbajack.Text = "Wabbajack";
+            this.BtnWabbajack.UseVisualStyleBackColor = false;
+            this.BtnWabbajack.Click += new System.EventHandler(this.BtnWabbajack_Click);
             // 
             // label4
             // 
@@ -257,6 +293,8 @@
         private System.Windows.Forms.Label LblStepText;
         private System.Windows.Forms.Panel panel1;
         private Components.Controls.FlatButton BtnContinue;
+        private Components.Controls.FlatButton BtnListBuilder;
+        private Components.Controls.FlatButton BtnWabbajack;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label label5;

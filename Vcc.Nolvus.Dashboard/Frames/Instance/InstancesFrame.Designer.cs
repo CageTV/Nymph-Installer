@@ -34,6 +34,8 @@
             this.BtnDiscord = new Vcc.Nolvus.Components.Controls.FlatButton();
             this.BtnDonate = new Vcc.Nolvus.Components.Controls.FlatButton();
             this.BtnPatreon = new Vcc.Nolvus.Components.Controls.FlatButton();
+            this.BtnListBuilder = new Vcc.Nolvus.Components.Controls.FlatButton();
+            this.BtnWabbajack = new Vcc.Nolvus.Components.Controls.FlatButton();
             this.SuspendLayout();
             // 
             // panel1
@@ -122,12 +124,46 @@
             this.BtnPatreon.UseVisualStyleBackColor = false;
             this.BtnPatreon.Click += new System.EventHandler(this.BtnPatreon_Click);
             // 
+            // BtnListBuilder
+            // 
+            this.BtnListBuilder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.BtnListBuilder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnListBuilder.BorderColor = System.Drawing.Color.Gray;
+            this.BtnListBuilder.ForeColor = System.Drawing.Color.White;
+            this.BtnListBuilder.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
+            this.BtnListBuilder.Location = new System.Drawing.Point(201, 349);
+            this.BtnListBuilder.Name = "BtnListBuilder";
+            this.BtnListBuilder.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
+            this.BtnListBuilder.Size = new System.Drawing.Size(90, 40);
+            this.BtnListBuilder.TabIndex = 6;
+            this.BtnListBuilder.Text = "List Builder";
+            this.BtnListBuilder.UseVisualStyleBackColor = false;
+            this.BtnListBuilder.Click += new System.EventHandler(this.BtnListBuilder_Click);
+            // 
+            // BtnWabbajack
+            // 
+            this.BtnWabbajack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.BtnWabbajack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnWabbajack.BorderColor = System.Drawing.Color.Gray;
+            this.BtnWabbajack.ForeColor = System.Drawing.Color.White;
+            this.BtnWabbajack.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
+            this.BtnWabbajack.Location = new System.Drawing.Point(105, 349);
+            this.BtnWabbajack.Name = "BtnWabbajack";
+            this.BtnWabbajack.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
+            this.BtnWabbajack.Size = new System.Drawing.Size(90, 40);
+            this.BtnWabbajack.TabIndex = 7;
+            this.BtnWabbajack.Text = "Wabbajack";
+            this.BtnWabbajack.UseVisualStyleBackColor = false;
+            this.BtnWabbajack.Click += new System.EventHandler(this.BtnWabbajack_Click);
+            // 
             // InstancesFrame
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
             this.Controls.Add(this.BtnPatreon);
+            this.Controls.Add(this.BtnListBuilder);
+            this.Controls.Add(this.BtnWabbajack);
             this.Controls.Add(this.BtnDonate);
             this.Controls.Add(this.BtnDiscord);
             this.Controls.Add(this.BtnNewInstance);
@@ -147,5 +183,7 @@
         private Components.Controls.FlatButton BtnDiscord;
         private Components.Controls.FlatButton BtnDonate;
         private Components.Controls.FlatButton BtnPatreon;
+        private Components.Controls.FlatButton BtnListBuilder;
+        private Components.Controls.FlatButton BtnWabbajack;
     }
 }

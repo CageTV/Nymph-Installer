@@ -1,0 +1,5 @@
+# Extra download URL prefixes allowed by the Nymph build of Wabbajack.
+# One prefix per line. Lines that start with # are comments.
+# The same prefixes are built into NymphAllowList.cs.
+https://nymphnerds.com/
+https://www.nymphnerds.com/

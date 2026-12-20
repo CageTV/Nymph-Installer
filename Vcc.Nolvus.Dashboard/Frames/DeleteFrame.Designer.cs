@@ -123,7 +123,7 @@
             // LblInstance
             // 
             this.LblInstance.AutoSize = true;
-            this.LblInstance.ForeColor = System.Drawing.Color.Orange;
+            this.LblInstance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(122)))), ((int)(((byte)(48)))));
             this.LblInstance.Location = new System.Drawing.Point(104, 12);
             this.LblInstance.Name = "LblInstance";
             this.LblInstance.Size = new System.Drawing.Size(67, 13);
@@ -158,7 +158,7 @@
             // 
             this.label35.AutoSize = true;
             this.label35.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label35.ForeColor = System.Drawing.Color.Orange;
+            this.label35.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(122)))), ((int)(((byte)(48)))));
             this.label35.Location = new System.Drawing.Point(5, 5);
             this.label35.Name = "label35";
             this.label35.Size = new System.Drawing.Size(41, 21);

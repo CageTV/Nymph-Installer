@@ -95,19 +95,32 @@ namespace Vcc.Nolvus.Components.Controls
                 Top = (ItemHeight * e.Index);
             }
 
-            if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
+            bool selected = (e.State & DrawItemState.Selected) == DrawItemState.Selected;
+            if (selected)
             {
                 e = new DrawItemEventArgs(e.Graphics,
                                                e.Font,
                                                e.Bounds,
                                                e.Index,
                                                e.State ^ DrawItemState.Selected,
-                                               Color.FromArgb(54, 54, 54),
-                                               Color.FromArgb(204, 122, 0));
-                                                
-            }            
+                                               NymphTheme.Orange,
+                                               NymphTheme.Background);
+            }
 
-            e.DrawBackground();            
+            e.DrawBackground();
+
+            if (selected)
+            {
+                // Keep the card dark and mark the selection with a small orange bar and border.
+                using (var bar = new SolidBrush(NymphTheme.Orange))
+                {
+                    e.Graphics.FillRectangle(bar, e.Bounds.X, e.Bounds.Y, 4, e.Bounds.Height);
+                }
+                using (var border = new Pen(NymphTheme.Orange))
+                {
+                    e.Graphics.DrawRectangle(border, e.Bounds.X, e.Bounds.Y, e.Bounds.Width - 1, e.Bounds.Height - 1);
+                }
+            }
 
             e.Graphics.DrawRectangle(Pens.Silver, 3, 5 + Top, 150, 95);
             if (NolvusList.ImageObject != null)
@@ -130,7 +143,7 @@ namespace Vcc.Nolvus.Components.Controls
             {
                 Rectangle StatusRect = new Rectangle(new Point(110, 93 + Top), new Size(40, 15));
 
-                e.Graphics.FillRectangle(new SolidBrush(Color.Orange), StatusRect);
+                e.Graphics.FillRectangle(new SolidBrush(NymphTheme.Orange), StatusRect);
                 e.Graphics.DrawString("Beta", BetaFont, Brushes.White, 115, 93 + Top);
             }        
             

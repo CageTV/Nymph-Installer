@@ -1,6 +1,6 @@
 # Nymph Installer API contract (for nymphnerds.com)
 
-Installer: `NymphInstaller.exe` v4.0.5 (fork of Nolvus Dashboard).
+Installer: `NymphInstaller.exe` v4.0.16 (fork of Nolvus Dashboard).
 Base URL: `https://nymphnerds.com/api/v1/installer/`
 The fork builds this from `[Nymph] ApiUrl = https://nymphnerds.com/` and `[Nymph] Version = v1`.
 All routes are relative to that base URL.
@@ -48,7 +48,7 @@ Method and params are exact (note the spelling of `getnolvusvarianttecrequiremen
 
 | # | Method | Route | Query params | Returns | Used when |
 |---|--------|-------|--------------|---------|-----------|
-| 1 | GET | `getlatestinstaller` | none | `DashBoardDTO` | Startup update check. Errors are swallowed. Must return `Version` <= `4.0.5` or the updater starts. |
+| 1 | GET | `getlatestinstaller` | none | `DashBoardDTO` | Startup update check. Errors are swallowed. Must return `Version` <= `4.0.16` or the updater starts. |
 | 2 | GET | `getnolvusversions` | none | `NolvusVersionDTO[]` | List screen ("Add Instance"). **Required.** |
 | 3 | GET | `getnolvusvariants` | `GuideId` | `NolvusVariantDTO[]` | Selecting a list; Performance/Variant screens. Error on list select is only logged. |
 | 4 | GET | `getvariantoptions` | `Variant`, `NolvusVersionId` | `NolvusOptionDTO[]` | **Required when selecting a list** (unhandled error if it fails). Minimum: `[]`. `NolvusVersionId` = list `Id`. |
@@ -77,7 +77,7 @@ Defined in the client but **not called** by this fork: `getdebugnolvusversions`,
 
 ## 3. Bare minimum to get past the dashboard
 
-1. `GET getlatestinstaller` -> return version `4.0.5` (e.g. example below).
+1. `GET getlatestinstaller` -> return version `4.0.16` (e.g. example below).
    If this 404s startup still continues (error is logged), but returning it is clean.
 2. `GET getnolvusversions` -> return the WILD list entry.
 3. `GET getvariantoptions?Variant=...&NolvusVersionId=...` -> return `[]` or the real option list.
@@ -105,15 +105,15 @@ installed-instance management / options manager.
 ### DashBoardDTO - `getlatestinstaller`
 ```json
 {
-  "Id": "installer-4.0.5",
-  "Version": "4.0.5",
+  "Id": "installer-4.0.16",
+  "Version": "4.0.16",
   "DownloadLink": "",
   "UpdaterVersion": "1.0.0",
   "UpdaterLink": "",
   "UpdaterHash": ""
 }
 ```
-`Version` must not be newer than `4.0.5`, or the updater runs.
+`Version` must not be newer than `4.0.16`, or the updater runs.
 
 ### NolvusVersionDTO[] - `getnolvusversions`
 ```json
@@ -250,7 +250,7 @@ from `getnolvusvariants` as `VariantId`.
   "InstallLink": "https://nymphnerds.com/dl.php?file=wild/InstallPackage-1.1.5.zip",
   "UpdateLink": "",
   "LastUpdate": "2026-12-16T00:00:00",
-  "InstallerVersion": "4.0.5",
+  "InstallerVersion": "4.0.16",
   "Active": true,
   "IsBeta": false,
   "NewGame": false,
@@ -259,7 +259,7 @@ from `getnolvusvariants` as `VariantId`.
 ```
 - `InstallLink`: URL to a **zip containing `InstallPackage.xml`**. Downloaded with the site
   session cookie/Bearer token. Non-site hosts get no credentials.
-- `InstallerVersion`: must be <= `4.0.5`, else the fork shows "Dashboard Version Error".
+- `InstallerVersion`: must be <= `4.0.16`, else the fork shows "Dashboard Version Error".
 - `Version`: stored as the installed instance version; passed to `getgamepackage?Version=`.
 - `UpdateLink`: only used by the update flow; can be `""`.
 - `LastUpdate`: ISO 8601 date. `Id`: package id (optional but include it).

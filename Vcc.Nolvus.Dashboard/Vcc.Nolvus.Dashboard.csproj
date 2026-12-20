@@ -96,6 +96,14 @@
   <PropertyGroup />
   <PropertyGroup />
   <ItemGroup>
+    <Reference Include="Aspose.Imaging, Version=23.6.0.0, Culture=neutral, PublicKeyToken=716fcc553a201e56, processorArchitecture=MSIL">
+      <HintPath>..\packages\Aspose.Imaging.23.6.0\lib\net40\Aspose.Imaging.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="CefSharp, Version=120.2.70.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=MSIL">
       <HintPath>..\packages\CefSharp.Common.120.2.70\lib\net462\CefSharp.dll</HintPath>
       <Private>True</Private>
@@ -511,6 +519,21 @@
     </Compile>
     <Compile Include="Frames\ResumeFrame.Designer.cs">
       <DependentUpon>ResumeFrame.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frames\Builder\ListBuilderFrame.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Frames\Builder\ListBuilderFrame.Designer.cs">
+      <DependentUpon>ListBuilderFrame.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frames\Builder\WabbajackModsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frames\Installer\WabbajackInstallFrame.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Frames\Installer\WabbajackInstallFrame.Designer.cs">
+      <DependentUpon>WabbajackInstallFrame.cs</DependentUpon>
     </Compile>
     <Compile Include="Frames\Settings\GlobalSettingsFrame.cs">
       <SubType>UserControl</SubType>
@@ -1087,6 +1110,48 @@
     <None Include="Resources\DefaultKeyboardKeys_V6.jpg" />
     <None Include="Resources\DefaultKeyboardKeys_V6.0.21.jpg" />
     <None Include="Resources\DefaultKeyboardKeys_V6.0.22.jpg" />
+    <Content Include="ListBuilder\build_nymph_package.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\build_wabbajack.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\wabbajack_fork\README.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\wabbajack_fork\allowed-sources.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\wabbajack_fork\build_fork.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\wabbajack_fork\NymphAllowList.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\wabbajack_fork\wabbajack-allowlist.patch">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\nymph_vault\__init__.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\nymph_vault\download_meta.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\nymph_vault\install_recipe.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\nymph_vault\meta_ini.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\nymph_vault\mo2_instance.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\nymph_vault\modlist_txt.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ListBuilder\nymph_vault\util.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Scripts\HandleENBDev.js" />
     <Content Include="Scripts\IsDownloadAvailable.js" />
     <Content Include="Scripts\IsFileDeleted.js" />

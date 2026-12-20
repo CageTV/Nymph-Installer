@@ -97,14 +97,14 @@ namespace Vcc.Nolvus.Components.Controls
 
                 if (!Progress.HasError)
                 {
-                    e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(30, Color.Orange)), 105, 5 + Top, GetGlobalProgress(Progress.GlobalDone), 30);
+                    e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(60, NymphTheme.Orange)), 105, 5 + Top, GetGlobalProgress(Progress.GlobalDone), 30);
                 }
                 else
                 {
                     e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(30, Color.Red)), 105, 5 + Top, GetGlobalProgress(100), 30);
                 }                
 
-                e.Graphics.DrawRectangle(Pens.Orange, 3, 5 + Top, Progress.PercentDone, 1);
+                e.Graphics.DrawRectangle(new Pen(NymphTheme.Orange), 3, 5 + Top, Progress.PercentDone, 1);
                 e.Graphics.DrawString(Progress.Name, IFont, Brushes.White, 105, 3 + Top);
 
                 if (Progress.Image != null) e.Graphics.DrawImage(Progress.Image, 3, 5 + Top);
@@ -128,7 +128,7 @@ namespace Vcc.Nolvus.Components.Controls
                     e.Graphics.DrawString("Error", InfoFont, Brushes.Red, 3, 21 + Top);
                 }               
 
-                Brush Brush = Brushes.Orange;
+                Brush Brush = new SolidBrush(NymphTheme.Orange);
 
                 if (Progress.HasError) Brush = Brushes.Red;
                 

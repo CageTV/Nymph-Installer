@@ -15,6 +15,7 @@ using Vcc.Nolvus.Core.Interfaces;
 using Vcc.Nolvus.Core.Frames;
 using Vcc.Nolvus.Core.Services;
 using Vcc.Nolvus.Dashboard.Controls;
+using Vcc.Nolvus.Dashboard.Frames.Builder;
 using Vcc.Nolvus.Dashboard.Frames.Installer;
 
 namespace Vcc.Nolvus.Dashboard.Frames.Instance
@@ -37,7 +38,9 @@ namespace Vcc.Nolvus.Dashboard.Frames.Instance
             BtnDiscord.Enabled = false;
             BtnDonate.Enabled = false;            
             BtnNewInstance.Enabled = false;
-            BtnPatreon.Enabled = false;            
+            BtnPatreon.Enabled = false;
+            BtnListBuilder.Enabled = false;
+            BtnWabbajack.Enabled = false;
         }
 
         public void UnLockButtons()
@@ -46,6 +49,8 @@ namespace Vcc.Nolvus.Dashboard.Frames.Instance
             BtnDonate.Enabled = true;            
             BtnNewInstance.Enabled = true;
             BtnPatreon.Enabled = true;
+            BtnListBuilder.Enabled = true;
+            BtnWabbajack.Enabled = true;
         }
 
         protected override void OnLoad()
@@ -60,6 +65,16 @@ namespace Vcc.Nolvus.Dashboard.Frames.Instance
         private async void BtnNewInstance_Click(object sender, EventArgs e)
         {
             await ServiceSingleton.Dashboard.LoadFrameAsync<SelectInstanceFrame>(new FrameParameters(new FrameParameter() { Key = "Cancel", Value = true }));
+        }
+
+        private async void BtnListBuilder_Click(object sender, EventArgs e)
+        {
+            await ServiceSingleton.Dashboard.LoadFrameAsync<ListBuilderFrame>();
+        }
+
+        private async void BtnWabbajack_Click(object sender, EventArgs e)
+        {
+            await ServiceSingleton.Dashboard.LoadFrameAsync<WabbajackInstallFrame>();
         }
 
         private void BtnDiscord_Click(object sender, EventArgs e)
