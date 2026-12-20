@@ -4,8 +4,13 @@ Nymph Installer is a Windows desktop app for mod lists from [Nymph Nerds](https:
 
 Nymph Installer uses your nymphnerds.com account, the site mod files, and the same install flow.
 
+**Current version: 4.0.16**
+
+[Download Nymph Installer 4.0.16](https://github.com/CageTV/Nymph-Installer/releases/download/v4.0.16/NymphInstaller-4.0.16.zip) ([release page](https://github.com/CageTV/Nymph-Installer/releases/tag/v4.0.16))
+
 ## Fork changes
 
+- 4.0.16: orange Nymph theme, WebP cover preview, Import Wabbajack settings in the List Builder, Wabbajack folder defaults, and Nexus account sign-in in Global Settings.
 - New name and look: Nymph Installer, with a new icon, splash screen, and background art. Links point to nymphnerds.com.
 - New program names: `NymphInstaller.exe`, `NymphUpdater.exe`, and `NymphLauncher.exe`.
 - Nymph Nerds account sign-in on the Settings page.
