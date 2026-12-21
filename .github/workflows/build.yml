@@ -45,6 +45,24 @@ jobs:
           Get-ChildItem Assemblies | Select-Object -ExpandProperty Name
 
       # The installer embeds NymphLauncher.exe as a resource, so build the Launcher first.
+      # NuGet's Syncfusion builds need a license key for 20.2 and show a "license is invalid" popup.
+      # Use the exact Syncfusion files shipped in the last public installer release instead
+      # (the same files players already have), overwriting the NuGet copies.
+      - name: Use Syncfusion files from the released installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYNCFUSION_FROM_RELEASE: v4.0.16
+        run: |
+          $dl = "$env:RUNNER_TEMP\release"
+          New-Item -ItemType Directory -Force -Path $dl | Out-Null
+          gh release download $env:SYNCFUSION_FROM_RELEASE -R $env:GITHUB_REPOSITORY -p "*.zip" -D $dl
+          Get-ChildItem $dl -Filter *.zip | ForEach-Object { Expand-Archive $_.FullName -DestinationPath "$dl\x" -Force }
+          $sf = Get-ChildItem "$dl\x" -Recurse -Filter "Syncfusion*.dll"
+          if ($sf.Count -lt 19) { throw "Expected the 19 Syncfusion files in the release, found $($sf.Count)" }
+          $sf | ForEach-Object { Copy-Item $_.FullName Assemblies -Force }
+          "Copied $($sf.Count) Syncfusion files from $env:SYNCFUSION_FROM_RELEASE"
+
       - name: Build launcher
         run: msbuild "Vcc.Nolvus.Launcher\Vcc.Nolvus.Launcher.csproj" /p:Configuration=Release /v:minimal
 
