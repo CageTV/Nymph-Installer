@@ -77,7 +77,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
 
         private void BtnFix_Click(object sender, EventArgs e)
         {
-            System.Diagnostics.Process.Start("https://nymphnerds.com/");
+            System.Diagnostics.Process.Start("https://nymphnerds.com/guides/support");
         }
 
         private void ErrorsPanel_Resize(object sender, EventArgs e)

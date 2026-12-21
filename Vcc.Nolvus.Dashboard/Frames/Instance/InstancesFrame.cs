@@ -79,7 +79,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Instance
 
         private void BtnDiscord_Click(object sender, EventArgs e)
         {
-            System.Diagnostics.Process.Start("https://nymphnerds.com/");
+            System.Diagnostics.Process.Start("https://discord.gg/SYVgG8Cj2");
         }
 
         private void BtnDonate_Click(object sender, EventArgs e)
