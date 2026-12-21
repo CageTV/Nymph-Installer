@@ -514,6 +514,49 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
             }
         }
 
+        /* A variant can stand for another list on nymphnerds.com (Tabula Rasa Legacy for Skyrim 1.6.1170).
+           The instance then installs that list: its package, its stock game and its options. */
+        private async Task SwitchList(INolvusInstance Instance, string ListId)
+        {
+            var Target = (await ApiManager.Service.Installer.GetDebugNolvusVersions())?.FirstOrDefault(x => string.Equals(x.Id, ListId, StringComparison.OrdinalIgnoreCase));
+
+            if (Target == null)
+            {
+                ServiceSingleton.Logger.Log("Variant list " + ListId + " was not found, keeping " + Instance.Id);
+                await Instance.OptionsManager.SynchronizeOptions(Instance);
+                return;
+            }
+
+            string OldName = Instance.Name;
+
+            Instance.Id = Target.Id;
+            Instance.Name = Target.Name;
+            Instance.SettingsManager.InstallDir = RenameLastFolder(Instance.SettingsManager.InstallDir, OldName, Target.Name);
+            Instance.SettingsManager.StockGame = Path.Combine(Instance.SettingsManager.InstallDir, "STOCK GAME");
+
+            await Instance.OptionsManager.ReloadFromServer(Instance);
+
+            ServiceSingleton.Logger.Log("Variant switched the install to " + Target.Name + " (" + Target.Id + ")");
+        }
+
+        /* Keeps a folder the user picked; only follows the default "<instances>\<list name>" folder to the new name. */
+        private static string RenameLastFolder(string Dir, string OldName, string NewName)
+        {
+            if (string.IsNullOrWhiteSpace(Dir))
+            {
+                return Dir;
+            }
+
+            string Trimmed = Dir.TrimEnd('\\', '/');
+
+            if (string.Equals(Path.GetFileName(Trimmed), OldName, StringComparison.OrdinalIgnoreCase))
+            {
+                return Path.Combine(Path.GetDirectoryName(Trimmed), NewName);
+            }
+
+            return Dir;
+        }
+
         private async void DrpDwnLstVariant_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
@@ -528,7 +571,14 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
 
                 Instance.SettingsManager.Variant = Variant.Name;
 
-                await Instance.OptionsManager.SynchronizeOptions(Instance);
+                if (!string.IsNullOrWhiteSpace(Variant.ListId) && !string.Equals(Variant.ListId, Instance.Id, StringComparison.OrdinalIgnoreCase))
+                {
+                    await SwitchList(Instance, Variant.ListId);
+                }
+                else
+                {
+                    await Instance.OptionsManager.SynchronizeOptions(Instance);
+                }
 
                 await LoadLODs();
 

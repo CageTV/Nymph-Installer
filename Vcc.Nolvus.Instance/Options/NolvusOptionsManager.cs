@@ -38,6 +38,13 @@ namespace Vcc.Nolvus.Instance.Options
             }
         }        
 
+        /* Drops every option and loads the list's options again (used when a variant switches the instance to another list). */
+        public async Task ReloadFromServer(INolvusInstance Instance)
+        {
+            _List.Clear();
+            await LoadFromServer(Instance);
+        }
+
         public async Task SynchronizeOptions(INolvusInstance Instance)
         {
             var ServerOptionsCount = await ApiManager.Service.Installer.OptionsCount(Instance.SettingsManager.Variant, Instance.Id);

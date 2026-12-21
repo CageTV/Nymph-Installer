@@ -21,6 +21,8 @@ namespace Vcc.Nolvus.Api.Installer.Library
         bool Display { get; }
         string FullName { get; }
         string Note { get; }
+        /* nymphnerds.com: when set, picking this variant installs that list (e.g. a legacy build for an older game version). */
+        string ListId { get; }
     }
 
     public class NolvusVariantObject : InstallerApiObject
@@ -36,6 +38,7 @@ namespace Vcc.Nolvus.Api.Installer.Library
         public bool Display { get; set; }
         public string FullName { get; set; }
         public string Note { get; set; }
+        public string ListId { get; set; }
     }
 
     public class NolvusVariantDTO : NolvusVariantObject, INolvusVariantDTO

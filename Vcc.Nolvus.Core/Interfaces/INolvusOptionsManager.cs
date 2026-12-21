@@ -18,6 +18,7 @@ namespace Vcc.Nolvus.Core.Interfaces
         INolvusOption GetOption(string Name);
         Task LoadFromServer(INolvusInstance Instance);
         Task SynchronizeOptions(INolvusInstance Instance);
+        Task ReloadFromServer(INolvusInstance Instance);
         List<INolvusOption> GetOptions();
         List<string> GetOptionCategories();
         List<INolvusOption> GetOptionsByCategory(string Category);        
