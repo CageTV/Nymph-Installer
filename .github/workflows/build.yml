@@ -34,8 +34,14 @@ jobs:
                   'Syncfusion.Tools.Base','Syncfusion.Tools.Windows')
           foreach ($p in $sf) { nuget install $p -Version 20.2.0.36 -OutputDirectory $pk -NonInteractive | Out-Null }
           nuget install MegaApiClient -Version 1.10.4 -OutputDirectory $pk -NonInteractive | Out-Null
-          Get-ChildItem $pk -Recurse -Filter *.dll | Where-Object { $_.FullName -match '\\lib\\(net4[0-9]*|net46[0-9]*)\\' } |
-            ForEach-Object { Copy-Item $_.FullName Assemblies -Force }
+          # For each package take the newest .NET Framework build that is <= 4.6.2 (the installer's target).
+          foreach ($dir in Get-ChildItem $pk -Directory) {
+            $libs = Get-ChildItem (Join-Path $dir.FullName 'lib') -Directory -ErrorAction SilentlyContinue |
+              Where-Object { $_.Name -match '^net(\d+)$' } |
+              ForEach-Object { $n = $Matches[1]; $v = [int]($n.PadRight(3,'0')); [pscustomobject]@{ Dir = $_; V = $v } } |
+              Where-Object { $_.V -le 462 } | Sort-Object V -Descending
+            if ($libs) { Get-ChildItem $libs[0].Dir.FullName -Filter *.dll | ForEach-Object { Copy-Item $_.FullName Assemblies -Force } }
+          }
           Get-ChildItem Assemblies | Select-Object -ExpandProperty Name
 
       - name: Build
