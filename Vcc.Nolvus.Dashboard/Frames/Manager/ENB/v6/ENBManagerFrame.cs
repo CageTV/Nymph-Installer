@@ -47,11 +47,11 @@ namespace Vcc.Nolvus.Dashboard.Frames.Manager.ENB.v6
         {
             InitializeComponent();
 
-            ServiceSingleton.Dashboard.Title("Nymph Installer - [Visual Preset Manager]");
-            ServiceSingleton.Dashboard.Info("Change your visual preset");
+            ServiceSingleton.Dashboard.Title("Nymph Installer - [Effects 11 Manager]");
+            ServiceSingleton.Dashboard.Info("Change your Effects 11 preset");
 
-            LblStepText.Text = "Visual preset";
-            label4.Text = "Pick the shader and the look you want, then click Apply. Only the mods for the visual preset are changed.";
+            LblStepText.Text = "Effects 11 presets";
+            label4.Text = "Pick the shader and the Effects 11 look you want, then click Apply. Only the preset mods are added or removed, so you can switch at any time.";
             BtnInstall.Text = "Apply";
 
             BuildControls();
@@ -144,9 +144,12 @@ namespace Vcc.Nolvus.Dashboard.Frames.Manager.ENB.v6
                     Shaders = (await ApiManager.Service.Installer.GetOptionChoices(ShaderOption, Instance.SettingsManager.Variant, Instance.Id))?.ToList() ?? new List<INolvusOptionChoiceDTO>();
                 }
 
-                if (Instance.OptionsManager.OptionExists(EffectsOption))
+                Looks = (await ApiManager.Service.Installer.GetOptionChoices(EffectsOption, Instance.SettingsManager.Variant, Instance.Id))?.ToList() ?? new List<INolvusOptionChoiceDTO>();
+
+                /* A list can get Effects 11 presets after it was installed: the instance then has no preset yet. */
+                if (Looks.Count > 0 && !Instance.OptionsManager.OptionExists(EffectsOption))
                 {
-                    Looks = (await ApiManager.Service.Installer.GetOptionChoices(EffectsOption, Instance.SettingsManager.Variant, Instance.Id))?.ToList() ?? new List<INolvusOptionChoiceDTO>();
+                    Instance.OptionsManager.AddOption(EffectsOption, "Visual preset", "Graphics", "string", "NONE");
                 }
             }
             catch (Exception Ex)
@@ -158,7 +161,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Manager.ENB.v6
 
             if (Looks.Count == 0 && Shaders.Count == 0)
             {
-                LblDesc.Text = string.Format("{0} has no visual preset to choose. Its look is built into the list.", Instance.Name);
+                LblDesc.Text = string.Format("{0} has no Effects 11 presets to choose.", Instance.Name);
                 BtnInstall.Enabled = false;
                 CmbShader.Enabled = false;
                 LstLooks.Enabled = false;
@@ -305,7 +308,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Manager.ENB.v6
 
             if (LstLooks.SelectedIndex < 0 || LstLooks.SelectedIndex >= Shown.Count)
             {
-                NolvusMessageBox.ShowMessage("Visual preset", "Pick a look first.", MessageBoxType.Error);
+                NolvusMessageBox.ShowMessage("Effects 11 Manager", "Pick a look first.", MessageBoxType.Error);
                 return;
             }
 
@@ -316,7 +319,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Manager.ENB.v6
 
             if (NewShader == OldShader && NewEffects == OldEffects)
             {
-                NolvusMessageBox.ShowMessage("Visual preset", "This shader and look are already installed.", MessageBoxType.Info);
+                NolvusMessageBox.ShowMessage("Effects 11 Manager", "This shader and look are already installed.", MessageBoxType.Info);
                 return;
             }
 
@@ -346,7 +349,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Manager.ENB.v6
                 if (ModsToUpdate.Count == 0)
                 {
                     InstallableWith(OldShader, OldEffects);
-                    NolvusMessageBox.ShowMessage("Visual preset", "Nothing to change: this list has no mods for that choice.", MessageBoxType.Info);
+                    NolvusMessageBox.ShowMessage("Effects 11 Manager", "Nothing to change: this list has no mods for that choice.", MessageBoxType.Info);
                     return;
                 }
 

@@ -290,7 +290,7 @@ namespace Vcc.Nolvus.Dashboard.Controls
                 switch (_Instance.Name)
                 {
                     case Strings.NolvusAscension:
-                        NolvusMessageBox.ShowMessage("ENB Manager", string.Format("This feature is not available for {0}.", _Instance.Name), MessageBoxType.Info);
+                        NolvusMessageBox.ShowMessage("Effects 11 Manager", string.Format("This feature is not available for {0}.", _Instance.Name), MessageBoxType.Info);
                         break;
 
                     default:
