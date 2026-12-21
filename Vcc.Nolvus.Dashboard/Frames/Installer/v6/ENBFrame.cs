@@ -32,8 +32,10 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
     public partial class ENBFrame : DashboardFrame
     {
         public const string EffectsOption = "Effects";
+        public const string ShaderOption = "Shader";
 
         private List<INolvusOptionChoiceDTO> Choices = new List<INolvusOptionChoiceDTO>();
+        private List<INolvusOptionChoiceDTO> Shaders = new List<INolvusOptionChoiceDTO>();
         private bool Loading;
 
         public ENBFrame()
@@ -95,7 +97,63 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
                 ShowChoice(Choices[DrpDwnLstENB.SelectedIndex]);
             }
 
+            await LoadShadersAsync();
+
             Loading = false;
+        }
+
+        /* Optional second choice: which shader plugin the list installs (e.g. Open Shaders or Nymphs Shader). */
+        private async Task LoadShadersAsync()
+        {
+            var Instance = ServiceSingleton.Instances.WorkingInstance;
+
+            if (!Instance.OptionsManager.OptionExists(ShaderOption))
+            {
+                return;
+            }
+
+            try
+            {
+                var FromServer = await ApiManager.Service.Installer.GetOptionChoices(ShaderOption, Instance.SettingsManager.Variant, Instance.Id);
+                Shaders = FromServer == null ? new List<INolvusOptionChoiceDTO>() : FromServer.ToList();
+            }
+            catch (Exception Ex)
+            {
+                ServiceSingleton.Logger.Log("Could not load the shader choices: " + Ex.Message);
+                Shaders = new List<INolvusOptionChoiceDTO>();
+            }
+
+            if (Shaders.Count == 0)
+            {
+                return;
+            }
+
+            bool WasLoading = Loading;
+            Loading = true;
+
+            DrpDwnLstShader.DisplayMember = "DisplayName";
+            DrpDwnLstShader.ValueMember = "Value";
+            DrpDwnLstShader.DataSource = Shaders;
+            DrpDwnLstShader.Enabled = Shaders.Count > 1;
+            DrpDwnLstShader.Visible = true;
+            LblShader.Visible = true;
+
+            string Current = Instance.OptionsManager.GetOptionValue(ShaderOption, string.Empty);
+            int Index = Shaders.FindIndex(x => x.Value == Current);
+            DrpDwnLstShader.SelectedIndex = Index == -1 ? 0 : Index;
+            Instance.OptionsManager.TrySetOptionValue(ShaderOption, Shaders[DrpDwnLstShader.SelectedIndex].Value);
+
+            Loading = WasLoading;
+        }
+
+        private void DrpDwnLstShader_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (Loading || Shaders.Count == 0 || DrpDwnLstShader.SelectedIndex < 0 || DrpDwnLstShader.SelectedIndex >= Shaders.Count)
+            {
+                return;
+            }
+
+            ServiceSingleton.Instances.WorkingInstance.OptionsManager.TrySetOptionValue(ShaderOption, Shaders[DrpDwnLstShader.SelectedIndex].Value);
         }
 
         private void ShowDefaultImage()

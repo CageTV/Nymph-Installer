@@ -43,6 +43,8 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.DrpDwnLstENB = new Syncfusion.WinForms.ListView.SfComboBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.DrpDwnLstShader = new Syncfusion.WinForms.ListView.SfComboBox();
+            this.LblShader = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.LblStepText = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
@@ -52,6 +54,7 @@
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.DrpDwnLstENB)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DrpDwnLstShader)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -180,6 +183,8 @@
             this.panel3.Controls.Add(this.pictureBox1);
             this.panel3.Controls.Add(this.DrpDwnLstENB);
             this.panel3.Controls.Add(this.label1);
+            this.panel3.Controls.Add(this.DrpDwnLstShader);
+            this.panel3.Controls.Add(this.LblShader);
             this.panel3.Controls.Add(this.label5);
             this.panel3.Location = new System.Drawing.Point(1, 0);
             this.panel3.Name = "panel3";
@@ -243,6 +248,31 @@
             this.label1.TabIndex = 74;
             this.label1.Text = "Look";
             // 
+            // DrpDwnLstShader
+            // 
+            this.DrpDwnLstShader.DropDownPosition = Syncfusion.WinForms.Core.Enums.PopupRelativeAlignment.Center;
+            this.DrpDwnLstShader.DropDownStyle = Syncfusion.WinForms.ListView.Enums.DropDownStyle.DropDownList;
+            this.DrpDwnLstShader.Location = new System.Drawing.Point(352, 38);
+            this.DrpDwnLstShader.Name = "DrpDwnLstShader";
+            this.DrpDwnLstShader.Size = new System.Drawing.Size(198, 28);
+            this.DrpDwnLstShader.Style.DropDownStyle.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
+            this.DrpDwnLstShader.Style.TokenStyle.CloseButtonBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.DrpDwnLstShader.TabIndex = 79;
+            this.DrpDwnLstShader.ThemeName = "Office2016Black";
+            this.DrpDwnLstShader.Visible = false;
+            this.DrpDwnLstShader.SelectedIndexChanged += new System.EventHandler(this.DrpDwnLstShader_SelectedIndexChanged);
+            // 
+            // LblShader
+            // 
+            this.LblShader.AutoSize = true;
+            this.LblShader.ForeColor = System.Drawing.Color.White;
+            this.LblShader.Location = new System.Drawing.Point(296, 45);
+            this.LblShader.Name = "LblShader";
+            this.LblShader.Size = new System.Drawing.Size(41, 13);
+            this.LblShader.TabIndex = 80;
+            this.LblShader.Text = "Shader";
+            this.LblShader.Visible = false;
+            // 
             // label5
             // 
             this.label5.AutoSize = true;
@@ -288,6 +318,7 @@
             this.panel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DrpDwnLstENB)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DrpDwnLstShader)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -304,6 +335,8 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label1;
         private Syncfusion.WinForms.ListView.SfComboBox DrpDwnLstENB;
+        private Syncfusion.WinForms.ListView.SfComboBox DrpDwnLstShader;
+        private System.Windows.Forms.Label LblShader;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label3;

@@ -234,7 +234,7 @@ def load_option_map(path):
     result = {}
     for name, spec in raw.items():
         if name.startswith("_"):
-            continue
+            continue  # "_about", "_extra" ...
         if isinstance(spec, dict) and "conditions" not in spec:
             spec = {"conditions": [spec]}
         elif isinstance(spec, list):
@@ -245,6 +245,33 @@ def load_option_map(path):
                 raise ValueError("option map entry for %s needs option and value" % name)
             conds.append({"option": str(c["option"]), "value": str(c["value"]), "not": bool(c.get("not"))})
         result[name] = {"conditions": conds, "match": "any" if spec.get("match") == "any" else "all"}
+    return result
+
+
+def load_extra_mods(path):
+    """"_extra": [{"name", "after", "version", "fileName", "size", "crc32", "downloadLink",
+    "mirrorLink"?, "rules"? [...], "conditions"? [...], "match"? "all"|"any"}]"""
+    if not path:
+        return []
+    raw = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    result = []
+    for e in raw.get("_extra", []):
+        for key in ("name", "version", "fileName", "size", "crc32", "downloadLink"):
+            if key not in e:
+                raise ValueError("_extra entry %s needs %s" % (e.get("name", "?"), key))
+        rules = e.get("rules", [])
+        result.append({
+            "name": e["name"], "after": e.get("after", ""), "type": "Mod", "fileType": "ModFile",
+            "domain": None, "nexusModId": None, "nexusFileId": None, "version": str(e["version"]),
+            "fileName": e["fileName"], "size": int(e["size"]), "crc32": str(e["crc32"]).upper(),
+            "downloadLink": e["downloadLink"], "mirrorLink": e.get("mirrorLink", ""), "rules": rules,
+            "counts": {"dircopy": sum(1 for r in rules if r["Type"] == "DirectoryCopy"),
+                       "filecopy": sum(1 for r in rules if r["Type"] == "FileCopy"), "default": not rules},
+            "matched": 0, "unresolved": [], "source": "direct",
+            "conditions": [{"option": str(c["option"]), "value": str(c["value"]), "not": bool(c.get("not"))}
+                           for c in e.get("conditions", [])],
+            "conditionType": "any" if e.get("match") == "any" else "all",
+        })
     return result
 
 
@@ -517,8 +544,11 @@ def main(argv=None):
     emit("Downloads: %s" % instance.downloads_dir)
 
     option_map = load_option_map(args.options)
+    extra_mods = load_extra_mods(args.options)
     if option_map:
         emit("Options map: %d mods tied to installer options" % len(option_map))
+    if extra_mods:
+        emit("Extra mods (not in MO2): %d" % len(extra_mods))
 
     entries = read_modlist(profile_dir)
     # modlist.txt is top-to-bottom = lowest priority first; a separator names the
@@ -575,6 +605,20 @@ def main(argv=None):
             info["type"], info["matched"], len(info["rules"]),
             info["counts"]["dircopy"], info["counts"]["filecopy"],
             ", %d unresolved" % len(info["unresolved"]) if info["unresolved"] else ""))
+
+    # Mods that are not in the MO2 instance (e.g. an alternative shader plugin from a release),
+    # placed right after the named mod and installed from their download link.
+    for extra in extra_mods:
+        placed = False
+        for group in groups:
+            if extra["after"] in group[1]:
+                group[1].insert(group[1].index(extra["after"]) + 1, extra["name"])
+                placed = True
+                break
+        if not placed:
+            groups.append(["Core", [extra["name"]]])
+        info_by_name[extra["name"]] = extra
+        emit("    extra: %s (%s)" % (extra["name"], extra["fileName"]))
 
     esps = read_load_order(profile_dir)
     mo2 = find_mo2_software(instance.downloads_dir)

@@ -39,5 +39,98 @@
   "Nymphs -CS": {
     "option": "Effects",
     "value": "NYMPHSCS"
-  }
+  },
+  "Open Shaders": {
+    "option": "Shader",
+    "value": "Open Shaders"
+  },
+  "_extra": [
+    {
+      "name": "Nymphs Shader",
+      "after": "Open Shaders",
+      "version": "1.0.4",
+      "fileName": "NymphsShader-1.0.4.7z",
+      "size": 91822645,
+      "crc32": "354DEFD8",
+      "downloadLink": "https://github.com/CageTV/Nymphs-Shader/releases/download/nymphs-v1.0.4/NymphsShader-1.0.4.7z",
+      "rules": [
+        {
+          "Type": "DirectoryCopy",
+          "Source": "Interface",
+          "Destination": 0,
+          "DestinationDirectory": "Interface",
+          "IncludeRootDirectory": false
+        },
+        {
+          "Type": "DirectoryCopy",
+          "Source": "ParticleLights",
+          "Destination": 0,
+          "DestinationDirectory": "ParticleLights",
+          "IncludeRootDirectory": false
+        },
+        {
+          "Type": "DirectoryCopy",
+          "Source": "Renderdoc",
+          "Destination": 0,
+          "DestinationDirectory": "Renderdoc",
+          "IncludeRootDirectory": false
+        },
+        {
+          "Type": "DirectoryCopy",
+          "Source": "SKSE",
+          "Destination": 0,
+          "DestinationDirectory": "SKSE",
+          "IncludeRootDirectory": false
+        },
+        {
+          "Type": "DirectoryCopy",
+          "Source": "Shaders",
+          "Destination": 0,
+          "DestinationDirectory": "Shaders",
+          "IncludeRootDirectory": false
+        },
+        {
+          "Type": "DirectoryCopy",
+          "Source": "Textures",
+          "Destination": 0,
+          "DestinationDirectory": "Textures",
+          "IncludeRootDirectory": false
+        },
+        {
+          "Type": "DirectoryCopy",
+          "Source": "meshes",
+          "Destination": 0,
+          "DestinationDirectory": "meshes",
+          "IncludeRootDirectory": false
+        },
+        {
+          "Type": "FileCopy",
+          "Source": "THIRDPARTY.txt",
+          "Destination": 0,
+          "DestinationDirectory": "",
+          "NewFileName": ""
+        },
+        {
+          "Type": "FileCopy",
+          "Source": "TerrainHelper.esp",
+          "Destination": 0,
+          "DestinationDirectory": "",
+          "NewFileName": ""
+        },
+        {
+          "Type": "DirectoryCopy",
+          "Source": "Nymphs Effect 11",
+          "Destination": 0,
+          "DestinationDirectory": "",
+          "IncludeRootDirectory": false
+        }
+      ],
+      "conditions": [
+        {
+          "option": "Shader",
+          "value": "Nymphs Shader"
+        }
+      ]
+    }
+  ]
 }
