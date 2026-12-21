@@ -45,13 +45,14 @@ jobs:
           Get-ChildItem Assemblies | Select-Object -ExpandProperty Name
 
       - name: Build
-        run: msbuild "Nymph Installer.sln" /m /p:Configuration=Release /p:Platform="Any CPU" /v:minimal
+        run: msbuild "Nymph Installer.sln" /p:Configuration=Release /p:Platform="Any CPU" /v:minimal
 
       - name: Package
         shell: pwsh
         run: |
           $out = "Vcc.Nolvus.Dashboard\bin"
-          Get-ChildItem $out | Select-Object -First 40 Name
+          Copy-Item "Vcc.Nolvus.Updater\bin\NymphUpdater.exe*" $out -Force -ErrorAction SilentlyContinue
+          Get-ChildItem $out -Filter *.exe | Select-Object Name, Length
           Compress-Archive -Path "$out\*" -DestinationPath NymphInstaller-build.zip -Force
 
       - uses: actions/upload-artifact@v4
