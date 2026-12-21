@@ -77,54 +77,15 @@ namespace Vcc.Nolvus.Dashboard.Frames.Remap.v6
             {
                 throw new Exception("The Mod Organizer 2 Explore Virtual Folder shortcut doesn't exist!");
             }
-            else if (!ModOrganizer.CheckIfExecutableExists("Nemesis Unlimited Behavior Engine", ServiceSingleton.Instances.WorkingInstance.SettingsManager.InstallDir))
-            {
-                throw new Exception("The Mod Organizer 2 Nemesis Unlimited Behavior Engine shortcut doesn't exist!");
-            }
-            else if (!ModOrganizer.CheckIfExecutableExists("xEdit", ServiceSingleton.Instances.WorkingInstance.SettingsManager.InstallDir))
-            {
-                throw new Exception("The Mod Organizer 2 xEdit shortcut doesn't exist!");
-            }
-            else if (!ModOrganizer.CheckIfExecutableExists("xEdit Cleaning", ServiceSingleton.Instances.WorkingInstance.SettingsManager.InstallDir))
-            {
-                throw new Exception("The Mod Organizer 2 xEdit Cleaning shortcut doesn't exist!");
-            }
-            else if (!ModOrganizer.CheckIfExecutableExists("Body Slide", ServiceSingleton.Instances.WorkingInstance.SettingsManager.InstallDir))
-            {
-                throw new Exception("The Mod Organizer 2 Body Slide shortcut doesn't exist!");
-            }
-
             ServiceSingleton.Dashboard.Progress(100);
         } 
         
-        private void ModifyMO2Executables(string NewInstallPath, string StockGamePath)
+        private void ModifyMO2Executables(string CurrentInstallPath, string NewInstallPath, string StockGamePath)
         {
-            ServiceSingleton.Dashboard.Status("Modifying Mord Organizer 2 executables...");
+            ServiceSingleton.Dashboard.Status("Modifying Mod Organizer 2 executables...");
 
-            ModOrganizer.ModifyExecutable("Nymph Installer", NewInstallPath, Path.Combine(NewInstallPath, "MO2", "NymphLauncher.exe").Replace(@"\", @"/"), @"\""" + StockGamePath.Replace(@"\", @"\\") + @"\""", Path.Combine(NewInstallPath, "MO2").Replace(@"\", @"/"));
-            ServiceSingleton.Dashboard.Progress(10);
-            ModOrganizer.ModifyExecutable("SKSE", NewInstallPath, Path.Combine(StockGamePath, "skse64_loader.exe").Replace(@"\", @"/"), string.Empty, StockGamePath.Replace(@"\", @"/"));
-            ServiceSingleton.Dashboard.Progress(20);
-            ModOrganizer.ModifyExecutable("Skyrim Special Edition", NewInstallPath, Path.Combine(StockGamePath, "SkyrimSE.exe").Replace(@"\", @"/"), string.Empty, StockGamePath.Replace(@"\", @"/"));
-            ServiceSingleton.Dashboard.Progress(30);
-            ModOrganizer.ModifyExecutable("Skyrim Special Edition Launcher", NewInstallPath, Path.Combine(StockGamePath, "SkyrimSELauncher.exe").Replace(@"\", @"/"), string.Empty, StockGamePath.Replace(@"\", @"/"));
-            ServiceSingleton.Dashboard.Progress(40);
-            ModOrganizer.ModifyExecutable("Explore Virtual Folder", NewInstallPath, Path.Combine(NewInstallPath, "MO2", "explorer++", "Explorer++.exe").Replace(@"\", @"/"), @"\""" + StockGamePath.Replace(@"\", @"\\") + "\\\\Data\\\"", Path.Combine(NewInstallPath, "MO2", "explorer++").Replace(@"\", @"/"));
-            ServiceSingleton.Dashboard.Progress(50);
-            ModOrganizer.ModifyExecutable("Nemesis Unlimited Behavior Engine", NewInstallPath, Path.Combine(NewInstallPath, "MODS", "mods", "Nemesis Unlimited Behavior Engine", "Nemesis_Engine", "Nemesis Unlimited Behavior Engine.exe").Replace(@"\", @"/"), string.Empty, Path.Combine(NewInstallPath, "MODS", "mods", "Nemesis Unlimited Behavior Engine", "Nemesis_Engine").Replace(@"\", @"/"));
-            ServiceSingleton.Dashboard.Progress(60);
-
-            string Args = "-D:\\\"" + Path.Combine(StockGamePath, "Data").Replace("\\", "\\\\") + "\\\"" + " -c:\\\"" + NewInstallPath.Replace("\\", "\\\\") + "\\\\TOOLS\\\\SSE Edit\\\\Cache\\\\\\\"";
-
-            ModOrganizer.ModifyExecutable("xEdit", NewInstallPath, Path.Combine(NewInstallPath + "\\TOOLS\\SSE Edit", "SSEEdit64.exe").Replace(@"\", @"/"), Args, Path.Combine(NewInstallPath + "\\TOOLS\\SSE Edit").Replace(@"\", @"/"));
-            ServiceSingleton.Dashboard.Progress(70);
-
-            string ArgsAutoClean = "-DontCache -D:\\\"" + Path.Combine(StockGamePath, "Data").Replace("\\", "\\\\") + "\\\"";
-
-            ModOrganizer.ModifyExecutable("xEdit Cleaning", NewInstallPath, Path.Combine(NewInstallPath + "\\TOOLS\\SSE Edit", "SSEEditQuickAutoClean.exe").Replace(@"\", @"/"), ArgsAutoClean, Path.Combine(NewInstallPath + "\\TOOLS\\SSE Edit").Replace(@"\", @"/"));
-            ServiceSingleton.Dashboard.Progress(80);
-
-            ModOrganizer.ModifyExecutable("Body Slide", NewInstallPath, Path.Combine(NewInstallPath, "MODS", "mods", "BodySlide and Outfit Studio", "CalienteTools", "BodySlide", "BodySlide x64.exe").Replace(@"\", @"/"), string.Empty, Path.Combine(NewInstallPath, "MODS", "mods", "BodySlide and Outfit Studio", "CalienteTools", "BodySlide").Replace(@"\", @"/"));
+            // Every shortcut (launcher, game, Pandora, xEdit, BodySlide, LOD tools...) points inside the instance folder, so move them all to the new folder.
+            ModOrganizer.RebaseExecutables(NewInstallPath, CurrentInstallPath, NewInstallPath);
             ServiceSingleton.Dashboard.Progress(90);
 
             ServiceSingleton.Settings.StoreIniValue(Path.Combine(NewInstallPath, "MO2", "ModOrganizer.ini"), "General", "gamePath", string.Format("@ByteArray({0})", StockGamePath.Replace(@"\", @"\\")));
@@ -164,7 +125,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Remap.v6
                     ServiceSingleton.Dashboard.AdditionalInfo(string.Format("Moving instance ({0}%)", PercentDone));                        
                 }
 
-                ModifyMO2Executables(NewInstallPath, StockGamePath);
+                ModifyMO2Executables(CurrentInstallPath, NewInstallPath, StockGamePath);
 
                 ServiceSingleton.Instances.WorkingInstance.SettingsManager.InstallDir = NewInstallPath;
                 ServiceSingleton.Instances.WorkingInstance.SettingsManager.StockGame = StockGamePath;

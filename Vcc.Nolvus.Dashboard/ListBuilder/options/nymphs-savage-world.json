@@ -150,13 +150,13 @@
    ]
   },
   {
-   "name": "Effects 11 Claude",
+   "name": "Effects 11 Nymphs",
    "after": "Nymphs Shader",
    "version": "0.1.0",
-   "fileName": "Effects11Claude-0.1.0.zip",
+   "fileName": "Effects11Nymphs-0.1.1.zip",
    "size": 9864682,
    "crc32": "BB927630",
-   "downloadLink": "https://github.com/CageTV/Effects-11-Claude/releases/download/v0.1.0/Effects11Claude-0.1.0.zip",
+   "downloadLink": "https://github.com/CageTV/Effects-11-Nymphs/releases/download/v0.1.1/Effects11Nymphs-0.1.1.zip",
    "conditions": [
     {
      "option": "Effects",

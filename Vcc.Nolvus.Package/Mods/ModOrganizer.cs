@@ -117,7 +117,7 @@ filter_regex=false
 regex_case_sensitive=false
 regex_extended=false
 filter_scroll_to_selection=false
-style=vs15 Dark-Orange.qss
+style=Tabula Rasa.qss
 
 [Servers]
 size=0
@@ -2441,6 +2441,50 @@ ccafdsse001-dwesanctuary.esm";
             Parser.WriteFile(Path.Combine(IniDir, "MO2", "ModOrganizer.ini"), IniData);
         }
 
+        public static void RebaseExecutables(string IniDir, string OldInstallDir, string NewInstallDir)
+        {
+            var Parser = ServiceSingleton.Settings.GetIniParser();
+            var IniFilePath = Path.Combine(IniDir, "MO2", "ModOrganizer.ini");
+            var IniData = Parser.ReadFile(IniFilePath);
+            var Section = IniData.Sections.Where(x => x.SectionName == "customExecutables").FirstOrDefault();
+
+            if (Section == null)
+            {
+                return;
+            }
+
+            var OldDir = OldInstallDir.TrimEnd('\\', '/');
+            var NewDir = NewInstallDir.TrimEnd('\\', '/');
+
+            var Pairs = new List<KeyValuePair<string, string>>
+            {
+                new KeyValuePair<string, string>(OldDir.Replace("\\", "\\\\"), NewDir.Replace("\\", "\\\\")),
+                new KeyValuePair<string, string>(OldDir.Replace("\\", "/"), NewDir.Replace("\\", "/")),
+                new KeyValuePair<string, string>(OldDir, NewDir)
+            };
+
+            foreach (var Key in Section.Keys)
+            {
+                if (Key.KeyName.EndsWith("binary") || Key.KeyName.EndsWith("arguments") || Key.KeyName.EndsWith("workingDirectory"))
+                {
+                    var Value = Key.Value ?? string.Empty;
+
+                    foreach (var Pair in Pairs)
+                    {
+                        if (Value.IndexOf(Pair.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            Value = System.Text.RegularExpressions.Regex.Replace(Value, System.Text.RegularExpressions.Regex.Escape(Pair.Key), Pair.Value.Replace("$", "$$"), System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                            break;
+                        }
+                    }
+
+                    Key.Value = Value;
+                }
+            }
+
+            Parser.WriteFile(IniFilePath, IniData);
+        }
+
         public static bool CheckIfExecutableExists(string ExecutableName, string IniDir)
         {
             var Parser = ServiceSingleton.Settings.GetIniParser();
@@ -2503,17 +2547,80 @@ ccafdsse001-dwesanctuary.esm";
             AddExecutable(MO2Folder, string.Empty, Path.Combine(Instance.SettingsManager.StockGame, "SkyrimSE.exe").Replace(@"\", @"/"), true, true, "Skyrim Special Edition", false, Instance.SettingsManager.StockGame.Replace(@"\", @"/"));
             AddExecutable(MO2Folder, string.Empty, Path.Combine(Instance.SettingsManager.StockGame, "SkyrimSELauncher.exe").Replace(@"\", @"/"), true, true, "Skyrim Special Edition Launcher", false, Instance.SettingsManager.StockGame.Replace(@"\", @"/"));
             AddExecutable(MO2Folder, @"\""" + Instance.SettingsManager.StockGame.Replace(@"\", @"\\") + "\\\\Data\\\"", Path.Combine(Instance.SettingsManager.InstallDir, "MO2", "explorer++", "Explorer++.exe").Replace(@"\", @"/"), true, true, "Explore Virtual Folder", false, Path.Combine(Instance.SettingsManager.InstallDir, "MO2", "explorer++").Replace(@"\", @"/"));
-            AddExecutable(MO2Folder, string.Empty, Path.Combine(Instance.SettingsManager.InstallDir, "MODS", "mods", "Nemesis Unlimited Behavior Engine", "Nemesis_Engine", "Nemesis Unlimited Behavior Engine.exe").Replace(@"\", @"/"), false, true, "Nemesis Unlimited Behavior Engine", true, Path.Combine(Instance.SettingsManager.InstallDir, "MODS", "mods", "Nemesis Unlimited Behavior Engine", "Nemesis_Engine").Replace(@"\", @"/"));
+            AddToolExecutables(Instance, MO2Folder);
+        }
 
-            string Args = "-D:\\\"" + Path.Combine(Instance.SettingsManager.StockGame, "Data").Replace("\\", "\\\\") + "\\\"" + " -c:\\\"" + Instance.SettingsManager.InstallDir.Replace("\\", "\\\\") + "\\\\TOOLS\\\\SSE Edit\\\\Cache\\\\\\\"";
-            AddExecutable(Instance.SettingsManager.InstallDir + "\\MO2", Args, Path.Combine(Instance.SettingsManager.InstallDir + "\\TOOLS\\SSE Edit", "SSEEdit64.exe").Replace(@"\", @"/"), false, true, "xEdit", true, Path.Combine(Instance.SettingsManager.InstallDir + "\\TOOLS\\SSE Edit").Replace(@"\", @"/"));
+        private static bool PackageHasMod(string ModName)
+        {
+            try
+            {
+                return ServiceSingleton.Packages.AllMods.Any(x => x.Name == ModName);
+            }
+            catch
+            {
+                return false;
+            }
+        }
 
-            string ArgsAutoClean = "-DontCache -D:\\\"" + Path.Combine(Instance.SettingsManager.StockGame, "Data").Replace("\\", "\\\\") + "\\\"";
-            AddExecutable(Instance.SettingsManager.InstallDir + "\\MO2", ArgsAutoClean, Path.Combine(Instance.SettingsManager.InstallDir + "\\TOOLS\\SSE Edit", "SSEEditQuickAutoClean.exe").Replace(@"\", @"/"), false, true, "xEdit Cleaning", false, Path.Combine(Instance.SettingsManager.InstallDir + "\\TOOLS\\SSE Edit").Replace(@"\", @"/"));
+        private static string FirstPackageMod(params string[] ModNames)
+        {
+            return ModNames.FirstOrDefault(x => PackageHasMod(x));
+        }
 
+        private static string Slash(string PathValue)
+        {
+            return PathValue.Replace(@"\", @"/");
+        }
 
-            AddExecutable(MO2Folder, string.Empty, Path.Combine(Instance.SettingsManager.InstallDir, "MODS", "mods", "BodySlide and Outfit Studio", "CalienteTools", "BodySlide", "BodySlide x64.exe").Replace(@"\", @"/"), false, true, "Body Slide", true, Path.Combine(Instance.SettingsManager.InstallDir, "MODS", "mods", "BodySlide and Outfit Studio", "CalienteTools", "BodySlide").Replace(@"\", @"/"));
+        private static string IniQuoted(string PathValue)
+        {
+            return "\\\"" + PathValue.Replace("\\", "\\\\") + "\\\"";
+        }
 
+        // Tool shortcuts on the MO2 toolbar. Each one is only added when the list's package installs that tool.
+        private void AddToolExecutables(INolvusInstance Instance, string MO2Folder)
+        {
+            var ModsDir = Path.Combine(Instance.SettingsManager.InstallDir, "MODS", "mods");
+            var DataArg = "-D:" + IniQuoted(Path.Combine(Instance.SettingsManager.StockGame, "Data"));
+
+            Action<string, string, string, string, bool> Tool = (ModName, RelativeExe, Title, Args, Toolbar) =>
+            {
+                var Exe = Path.Combine(ModsDir, ModName, RelativeExe);
+                AddExecutable(MO2Folder, Args, Slash(Exe), false, true, Title, Toolbar, Slash(Path.GetDirectoryName(Exe)));
+            };
+
+            // Behaviour engine: Pandora replaces Nemesis.
+            var Pandora = FirstPackageMod("Pandora Behaviour Engine Plus", "Pandora Behaviour Engine");
+
+            if (Pandora != null)
+            {
+                var PandoraOutput = FirstPackageMod("Nymphs -Pandora Output", "Pandora Output", "tabula rasa - Pandora OutPut");
+                var PandoraArgs = PandoraOutput != null ? "-o " + IniQuoted(Path.Combine(ModsDir, PandoraOutput)) : string.Empty;
+
+                Tool(Pandora, "Pandora Behaviour Engine+.exe", "Pandora Behaviour Engine+", PandoraArgs, true);
+            }
+            else if (PackageHasMod("Nemesis Unlimited Behavior Engine"))
+            {
+                Tool("Nemesis Unlimited Behavior Engine", @"Nemesis_Engine\Nemesis Unlimited Behavior Engine.exe", "Nemesis Unlimited Behavior Engine", string.Empty, true);
+            }
+
+            // xEdit is installed as the "SSEEdit" tool mod.
+            if (PackageHasMod("SSEEdit"))
+            {
+                Tool("SSEEdit", "SSEEdit64.exe", "xEdit", DataArg + " -IKnowWhatImDoing", true);
+                Tool("SSEEdit", "SSEEdit64.exe", "xEdit QAC", DataArg + " -quickautoclean", false);
+            }
+
+            if (PackageHasMod("BodySlide and Outfit Studio"))
+            {
+                Tool("BodySlide and Outfit Studio", @"CalienteTools\BodySlide\BodySlide x64.exe", "BodySlide", string.Empty, true);
+                Tool("BodySlide and Outfit Studio", @"CalienteTools\BodySlide\OutfitStudio x64.exe", "Outfit Studio", string.Empty, false);
+            }
+
+            if (PackageHasMod("TreeLODGen")) Tool("TreeLODGen", "TreeLODGen.exe", "TreeLODGen", string.Empty, true);
+            if (PackageHasMod("Landscape Fixer")) Tool("Landscape Fixer", "LandscapeFixer.exe", "Landscape Fixer", string.Empty, true);
+            if (PackageHasMod("Groundskeeper")) Tool("Groundskeeper", "Groundskeeper.exe", "Groundskeeper", string.Empty, true);
+            if (PackageHasMod("AnvilLOD")) Tool("AnvilLOD", "AnvilLOD.App.exe", "AnvilLOD", string.Empty, true);
         }
 
         private void AddSplash()

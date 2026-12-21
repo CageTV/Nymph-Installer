@@ -51,9 +51,21 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
 
                     var Counter = 0;
 
+                    // Mods under the "Nymph Tools" separator are tools (xEdit, LOD generators, MO2 theme).
+                    // They run from the MO2 toolbar, so they stay unticked and add nothing to the game's Data folder.
+                    var InToolsSection = false;
+
                     foreach (var Element in InstallList)
                     {
-                        Lines.Add("+" + Element.MoDirectoryName);
+                        if (Element.MoDirectoryName.EndsWith("_separator"))
+                        {
+                            InToolsSection = Element.MoDirectoryName == "Nymph Tools_separator";
+                            Lines.Add("+" + Element.MoDirectoryName);
+                        }
+                        else
+                        {
+                            Lines.Add((InToolsSection ? "-" : "+") + Element.MoDirectoryName);
+                        }
 
                         ServiceSingleton.Dashboard.Progress(System.Convert.ToInt16(Math.Round(((double)++Counter / InstallList.Count * 100))));
                     }
