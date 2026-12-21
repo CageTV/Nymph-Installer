@@ -74,6 +74,21 @@ jobs:
         run: |
           $out = "Vcc.Nolvus.Dashboard\bin"
           Copy-Item "Vcc.Nolvus.Updater\bin\NymphUpdater.exe*" $out -Force -ErrorAction SilentlyContinue
+          # Runtime files the repo does not hold (lib\7z.exe for package and mod extraction, Tools\Wabbajack,
+          # de\, CEF natives...) come from the released installer. Files we built are never replaced.
+          $rel = "$env:RUNNER_TEMP\release\x"
+          $added = 0
+          Get-ChildItem $rel -Recurse -File | ForEach-Object {
+            $relPath = $_.FullName.Substring($rel.Length).TrimStart('\')
+            $dest = Join-Path $out $relPath
+            if (-not (Test-Path $dest)) {
+              New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null
+              Copy-Item $_.FullName $dest
+              $added++
+            }
+          }
+          "Added $added runtime files from the release"
+          if (-not (Test-Path "$out\lib\7z.exe")) { throw "lib\7z.exe is missing from the build" }
           Get-ChildItem $out -Filter *.exe | Select-Object Name, Length
           Compress-Archive -Path "$out\*" -DestinationPath NymphInstaller-build.zip -Force
 

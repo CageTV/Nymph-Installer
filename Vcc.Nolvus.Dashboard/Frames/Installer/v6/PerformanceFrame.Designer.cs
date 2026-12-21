@@ -891,6 +891,7 @@
             this.label24.Size = new System.Drawing.Size(45, 13);
             this.label24.TabIndex = 67;
             this.label24.Text = "Preview";
+            this.label24.Visible = false;
             // 
             // BtnVariantPreview
             // 
@@ -903,6 +904,7 @@
             this.BtnVariantPreview.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
             this.BtnVariantPreview.Size = new System.Drawing.Size(212, 40);
             this.BtnVariantPreview.TabIndex = 66;
+            this.BtnVariantPreview.Visible = false;
             this.BtnVariantPreview.Text = "View variant differences";
             this.BtnVariantPreview.UseVisualStyleBackColor = false;
             this.BtnVariantPreview.Click += new System.EventHandler(this.BtnVariantPreview_Click);
