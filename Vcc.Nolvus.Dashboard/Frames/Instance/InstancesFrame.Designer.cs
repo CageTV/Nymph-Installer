@@ -104,7 +104,7 @@
             this.BtnDonate.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
             this.BtnDonate.Size = new System.Drawing.Size(90, 40);
             this.BtnDonate.TabIndex = 4;
-            this.BtnDonate.Text = "Donate";
+            this.BtnDonate.Text = "Ko-fi";
             this.BtnDonate.UseVisualStyleBackColor = false;
             this.BtnDonate.Click += new System.EventHandler(this.BtnDonate_Click);
             // 
@@ -121,6 +121,7 @@
             this.BtnPatreon.Size = new System.Drawing.Size(90, 40);
             this.BtnPatreon.TabIndex = 5;
             this.BtnPatreon.Text = "Patreon";
+            this.BtnPatreon.Visible = false;
             this.BtnPatreon.UseVisualStyleBackColor = false;
             this.BtnPatreon.Click += new System.EventHandler(this.BtnPatreon_Click);
             // 
@@ -131,7 +132,7 @@
             this.BtnListBuilder.BorderColor = System.Drawing.Color.Gray;
             this.BtnListBuilder.ForeColor = System.Drawing.Color.White;
             this.BtnListBuilder.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
-            this.BtnListBuilder.Location = new System.Drawing.Point(201, 349);
+            this.BtnListBuilder.Location = new System.Drawing.Point(297, 349);
             this.BtnListBuilder.Name = "BtnListBuilder";
             this.BtnListBuilder.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
             this.BtnListBuilder.Size = new System.Drawing.Size(90, 40);
@@ -147,7 +148,7 @@
             this.BtnWabbajack.BorderColor = System.Drawing.Color.Gray;
             this.BtnWabbajack.ForeColor = System.Drawing.Color.White;
             this.BtnWabbajack.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
-            this.BtnWabbajack.Location = new System.Drawing.Point(105, 349);
+            this.BtnWabbajack.Location = new System.Drawing.Point(201, 349);
             this.BtnWabbajack.Name = "BtnWabbajack";
             this.BtnWabbajack.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
             this.BtnWabbajack.Size = new System.Drawing.Size(90, 40);

@@ -83,7 +83,7 @@
             this.BtnGuide.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
             this.BtnGuide.Size = new System.Drawing.Size(124, 40);
             this.BtnGuide.TabIndex = 10;
-            this.BtnGuide.Text = "User Guide";
+            this.BtnGuide.Text = "Quick Start";
             this.BtnGuide.UseVisualStyleBackColor = false;
             this.BtnGuide.Click += new System.EventHandler(this.BtnGuide_Click);
             // 
@@ -95,8 +95,7 @@
             this.LblGuide.Name = "LblGuide";
             this.LblGuide.Size = new System.Drawing.Size(547, 13);
             this.LblGuide.TabIndex = 9;
-            this.LblGuide.Text = "We highly recommend to read the user guide to get the full potential of Nymphs an" +
-    "d to avoid issues and headaches.";
+            this.LblGuide.Text = "Read the quick start guide before your first game: it walks you through a stable first launch.";
             // 
             // BtnPatreon
             // 
@@ -110,6 +109,7 @@
             this.BtnPatreon.Size = new System.Drawing.Size(124, 40);
             this.BtnPatreon.TabIndex = 8;
             this.BtnPatreon.Text = "Patreon";
+            this.BtnPatreon.Visible = false;
             this.BtnPatreon.UseVisualStyleBackColor = false;
             this.BtnPatreon.Click += new System.EventHandler(this.BtnPatreon_Click);
             // 
@@ -124,7 +124,7 @@
             this.BtnDonate.OnHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(83)))), ((int)(((byte)(83)))));
             this.BtnDonate.Size = new System.Drawing.Size(124, 40);
             this.BtnDonate.TabIndex = 5;
-            this.BtnDonate.Text = "Donate";
+            this.BtnDonate.Text = "Ko-fi";
             this.BtnDonate.UseVisualStyleBackColor = false;
             this.BtnDonate.Click += new System.EventHandler(this.BtnDonate_Click);
             // 
@@ -136,8 +136,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(529, 13);
             this.label2.TabIndex = 4;
-            this.label2.Text = "If you enjoyed this software, please consider donate or become a patreon to help " +
-    "maintaining and improving it ;)";
+            this.label2.Text = "If you enjoy Nymphs Nerds lists and tools, you can support us on Ko-fi.";
             // 
             // label1
             // 

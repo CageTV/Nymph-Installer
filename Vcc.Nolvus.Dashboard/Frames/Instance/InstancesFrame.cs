@@ -84,12 +84,12 @@ namespace Vcc.Nolvus.Dashboard.Frames.Instance
 
         private void BtnDonate_Click(object sender, EventArgs e)
         {
-            System.Diagnostics.Process.Start("https://nymphnerds.com/");
+            System.Diagnostics.Process.Start("https://ko-fi.com/nymphnerds");
         }
 
         private void BtnPatreon_Click(object sender, EventArgs e)
         {
-            System.Diagnostics.Process.Start("https://nymphnerds.com/");
+            System.Diagnostics.Process.Start("https://ko-fi.com/nymphnerds");
         }        
     }
 }

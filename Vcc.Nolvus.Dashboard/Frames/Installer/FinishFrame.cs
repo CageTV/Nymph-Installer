@@ -59,12 +59,12 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
 
         private void BtnDonate_Click(object sender, EventArgs e)
         {
-            System.Diagnostics.Process.Start("https://nymphnerds.com/");
+            System.Diagnostics.Process.Start("https://ko-fi.com/nymphnerds");
         }
 
         private void BtnPatreon_Click(object sender, EventArgs e)
         {
-            Process.Start("https://nymphnerds.com/");
+            Process.Start("https://ko-fi.com/nymphnerds");
         }
 
         private void BtnContinue_Click(object sender, EventArgs e)
@@ -74,7 +74,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
 
         private void BtnGuide_Click(object sender, EventArgs e)
         {
-            System.Diagnostics.Process.Start("https://nymphnerds.com/");            
+            System.Diagnostics.Process.Start("https://nymphnerds.com/guides/quickstart");
         }
     }
 }
