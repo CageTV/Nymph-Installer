@@ -498,9 +498,9 @@ def build_xml(groups, info_by_name, version, domain, mo2, esps):
                 for rule in info["rules"]:
                     rn = ET.SubElement(rnode, "Rule")
                     ET.SubElement(rn, "Type").text = rule["Type"]
-                    ET.SubElement(rn, "Source").text = rule["Source"]
+                    ET.SubElement(rn, "Source").text = rule["Source"].replace("/", "\\")  # Windows paths for the installer
                     ET.SubElement(rn, "Destination").text = str(rule.get("Destination", 0))
-                    ET.SubElement(rn, "DestinationDirectory").text = rule.get("DestinationDirectory", "")
+                    ET.SubElement(rn, "DestinationDirectory").text = (rule.get("DestinationDirectory", "") or "").replace("/", "\\")
                     if rule["Type"] == "FileCopy":
                         ET.SubElement(rn, "NewFileName").text = rule.get("NewFileName", "")
                     elif rule["Type"] == "DirectoryCopy":
