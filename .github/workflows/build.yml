@@ -1,0 +1,54 @@
+name: Build Nymph Installer
+
+on:
+  push:
+    branches: [ main, installer-fixes ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - uses: nuget/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore "Nymph Installer.sln"
+
+      # Syncfusion and MegaApiClient are referenced from the local Assemblies folder
+      # (not in the repo). Fetch the exact versions from nuget.org instead.
+      - name: Fetch referenced libraries into Assemblies
+        shell: pwsh
+        run: |
+          $pk = "$env:RUNNER_TEMP\refpkgs"
+          New-Item -ItemType Directory -Force -Path Assemblies, $pk | Out-Null
+          $sf = @('Syncfusion.Licensing','Syncfusion.Compression.Base','Syncfusion.Shared.Base','Syncfusion.Shared.Windows',
+                  'Syncfusion.Core.WinForms','Syncfusion.Data.WinForms','Syncfusion.DataSource.WinForms','Syncfusion.Grid.Base',
+                  'Syncfusion.Grid.Windows','Syncfusion.GridCommon.WinForms','Syncfusion.Office2016Theme.WinForms',
+                  'Syncfusion.Office2019Theme.WinForms','Syncfusion.Pdf.WinForms','Syncfusion.SfDataGrid.WinForms',
+                  'Syncfusion.SfInput.WinForms','Syncfusion.SfListView.WinForms','Syncfusion.SpellChecker.Base',
+                  'Syncfusion.Tools.Base','Syncfusion.Tools.Windows')
+          foreach ($p in $sf) { nuget install $p -Version 20.2.0.36 -OutputDirectory $pk -NonInteractive | Out-Null }
+          nuget install MegaApiClient -Version 1.10.4 -OutputDirectory $pk -NonInteractive | Out-Null
+          Get-ChildItem $pk -Recurse -Filter *.dll | Where-Object { $_.FullName -match '\\lib\\(net4[0-9]*|net46[0-9]*)\\' } |
+            ForEach-Object { Copy-Item $_.FullName Assemblies -Force }
+          Get-ChildItem Assemblies | Select-Object -ExpandProperty Name
+
+      - name: Build
+        run: msbuild "Nymph Installer.sln" /m /p:Configuration=Release /p:Platform="Any CPU" /v:minimal
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $out = "Vcc.Nolvus.Dashboard\bin"
+          Get-ChildItem $out | Select-Object -First 40 Name
+          Compress-Archive -Path "$out\*" -DestinationPath NymphInstaller-build.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NymphInstaller-${{ github.sha }}
+          path: NymphInstaller-build.zip
