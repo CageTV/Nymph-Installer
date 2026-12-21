@@ -119,7 +119,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(293, 54);
             this.label4.TabIndex = 0;
-            this.label4.Text = "Select the ENB you want to install.";
+            this.label4.Text = "Select the visual preset you want to install.";
             // 
             // panel2
             // 
@@ -207,8 +207,8 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(511, 35);
             this.label3.TabIndex = 77;
-            this.label3.Text = "This application will auto install ENB and Reshade. Don\'t change ENB and Reshade " +
-    "presets if you want to keep the intended look.";
+            this.label3.Text = "The installer sets up the Community Shaders preset you pick here. Don\'t change the " +
+    "preset in game if you want to keep the intended look.";
             // 
             // pictureBox1
             // 
@@ -241,7 +241,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(29, 13);
             this.label1.TabIndex = 74;
-            this.label1.Text = "ENB";
+            this.label1.Text = "Look";
             // 
             // label5
             // 
@@ -265,7 +265,7 @@
             this.LblStepText.Name = "LblStepText";
             this.LblStepText.Size = new System.Drawing.Size(1101, 20);
             this.LblStepText.TabIndex = 16;
-            this.LblStepText.Text = "Select your ENB";
+            this.LblStepText.Text = "Select your visual preset";
             this.LblStepText.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // ENBFrame

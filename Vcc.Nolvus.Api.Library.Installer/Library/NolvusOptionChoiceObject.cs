@@ -12,12 +12,21 @@ namespace Vcc.Nolvus.Api.Installer.Library
     {        
         bool Beta { get; }
         string Value { get; }
+        /* Optional display data sent by nymphnerds.com (used by the visual preset screen). */
+        string Name { get; }
+        string Description { get; }
+        string Image { get; }
+        string DisplayName { get; }
     }
 
     public class NolvusOptionChoiceObject : InstallerApiObject
     {        
         public bool Beta { get; set; }
         public string Value { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public string Image { get; set; }
+        public string DisplayName { get { return string.IsNullOrWhiteSpace(Name) ? Value : Name; } }
     }
 
     public class NolvusOptionChoiceDTO : NolvusOptionChoiceObject, INolvusOptionChoiceDTO
