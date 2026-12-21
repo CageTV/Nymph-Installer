@@ -469,12 +469,12 @@ namespace Vcc.Nolvus.Dashboard
             Style.TitleBar.HelpButtonPressedBackColor = NymphTheme.Orange;
             Style.TitleBar.CloseButtonPressedBackColor = NymphTheme.Orange;
 
-            Style.TitleBar.BackColor = Color.FromArgb(54, 54, 54);
-            Style.TitleBar.IconBackColor = Color.FromArgb(54, 54, 54);
+            Style.TitleBar.BackColor = Color.FromArgb(50, 60, 53);
+            Style.TitleBar.IconBackColor = Color.FromArgb(50, 60, 53);
             Style.TitleBar.Height = 50;            
 
             Padding = new Padding(0, 50, 0, 0);
-            Style.BackColor = Color.FromArgb(54, 54, 54);            
+            Style.BackColor = Color.FromArgb(50, 60, 53);            
 
             TitleBarControl = new TitleBarControl();
             TitleBarControl.Width = 3000;

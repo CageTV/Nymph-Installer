@@ -35,10 +35,10 @@ namespace Vcc.Nolvus.Dashboard.Forms
             Style.TitleBar.HelpButtonPressedBackColor = NymphTheme.Orange;
             Style.TitleBar.CloseButtonPressedBackColor = NymphTheme.Orange;
 
-            Style.TitleBar.BackColor = Color.FromArgb(54, 54, 54);
-            Style.TitleBar.IconBackColor = Color.FromArgb(54, 54, 54);
+            Style.TitleBar.BackColor = Color.FromArgb(50, 60, 53);
+            Style.TitleBar.IconBackColor = Color.FromArgb(50, 60, 53);
             Style.TitleBar.Height = 50;
-            Style.BackColor = Color.FromArgb(54, 54, 54);
+            Style.BackColor = Color.FromArgb(50, 60, 53);
 
 
             MessageBar = new MessageBar();

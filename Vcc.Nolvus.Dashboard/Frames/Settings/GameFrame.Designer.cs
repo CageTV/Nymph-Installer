@@ -56,7 +56,7 @@
             // 
             // BtnDetect
             // 
-            this.BtnDetect.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnDetect.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnDetect.BorderColor = System.Drawing.Color.Gray;
             this.BtnDetect.ForeColor = System.Drawing.Color.White;
             this.BtnDetect.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -72,7 +72,7 @@
             // 
             // BtnBrowse
             // 
-            this.BtnBrowse.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBrowse.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBrowse.BorderColor = System.Drawing.Color.Gray;
             this.BtnBrowse.ForeColor = System.Drawing.Color.White;
             this.BtnBrowse.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -87,7 +87,7 @@
             // 
             // TxtBxGamePath
             // 
-            this.TxtBxGamePath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxGamePath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxGamePath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxGamePath.ForeColor = System.Drawing.Color.White;
             this.TxtBxGamePath.Location = new System.Drawing.Point(16, 47);
@@ -108,7 +108,7 @@
             // BtnContinue
             // 
             this.BtnContinue.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnContinue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnContinue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnContinue.BorderColor = System.Drawing.Color.Gray;
             this.BtnContinue.ForeColor = System.Drawing.Color.White;
             this.BtnContinue.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -162,7 +162,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Controls.Add(this.PnlMessage);
             this.Controls.Add(this.LblError);
             this.Controls.Add(this.BtnDetect);

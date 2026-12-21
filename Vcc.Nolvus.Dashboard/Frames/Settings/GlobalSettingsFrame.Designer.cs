@@ -93,7 +93,7 @@
             // 
             this.LblStepText.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.LblStepText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.LblStepText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.LblStepText.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblStepText.ForeColor = System.Drawing.Color.White;
             this.LblStepText.Location = new System.Drawing.Point(3, 1);
@@ -106,7 +106,7 @@
             // BtnBack
             // 
             this.BtnBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBack.BorderColor = System.Drawing.Color.Gray;
             this.BtnBack.ForeColor = System.Drawing.Color.White;
             this.BtnBack.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -181,7 +181,7 @@
             // BtnSaveMegaInfo
             // 
             this.BtnSaveMegaInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnSaveMegaInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnSaveMegaInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnSaveMegaInfo.BorderColor = System.Drawing.Color.Gray;
             this.BtnSaveMegaInfo.ForeColor = System.Drawing.Color.White;
             this.BtnSaveMegaInfo.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -207,7 +207,7 @@
             // 
             // TxtBxPassword
             // 
-            this.TxtBxPassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxPassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxPassword.ForeColor = System.Drawing.Color.White;
             this.TxtBxPassword.Location = new System.Drawing.Point(79, 186);
@@ -218,7 +218,7 @@
             // 
             // TxtBxUserName
             // 
-            this.TxtBxUserName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxUserName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxUserName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxUserName.ForeColor = System.Drawing.Color.White;
             this.TxtBxUserName.Location = new System.Drawing.Point(79, 152);
@@ -394,7 +394,7 @@
             // 
             // TxtBxToken
             // 
-            this.TxtBxToken.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxToken.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxToken.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxToken.ForeColor = System.Drawing.Color.White;
             this.TxtBxToken.Location = new System.Drawing.Point(560, 41);
@@ -405,7 +405,7 @@
             // 
             // BtnSaveToken
             // 
-            this.BtnSaveToken.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnSaveToken.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnSaveToken.BorderColor = System.Drawing.Color.Gray;
             this.BtnSaveToken.ForeColor = System.Drawing.Color.White;
             this.BtnSaveToken.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -455,7 +455,7 @@
             // 
             // BtnCLearLogs
             // 
-            this.BtnCLearLogs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnCLearLogs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnCLearLogs.BorderColor = System.Drawing.Color.Gray;
             this.BtnCLearLogs.ForeColor = System.Drawing.Color.White;
             this.BtnCLearLogs.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -481,7 +481,7 @@
             // 
             // BtnClearCache
             // 
-            this.BtnClearCache.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnClearCache.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnClearCache.BorderColor = System.Drawing.Color.Gray;
             this.BtnClearCache.ForeColor = System.Drawing.Color.White;
             this.BtnClearCache.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -531,7 +531,7 @@
             // 
             // BtnNexusSignIn
             // 
-            this.BtnNexusSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnNexusSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnNexusSignIn.BorderColor = System.Drawing.Color.Gray;
             this.BtnNexusSignIn.ForeColor = System.Drawing.Color.White;
             this.BtnNexusSignIn.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -547,7 +547,7 @@
             // 
             // BtnNexusSignOut
             // 
-            this.BtnNexusSignOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnNexusSignOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnNexusSignOut.BorderColor = System.Drawing.Color.Gray;
             this.BtnNexusSignOut.ForeColor = System.Drawing.Color.White;
             this.BtnNexusSignOut.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -610,7 +610,7 @@
             // 
             // TxtBxSiteEmail
             // 
-            this.TxtBxSiteEmail.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxSiteEmail.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxSiteEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxSiteEmail.ForeColor = System.Drawing.Color.White;
             this.TxtBxSiteEmail.Location = new System.Drawing.Point(120, 40);
@@ -630,7 +630,7 @@
             // 
             // TxtBxSitePassword
             // 
-            this.TxtBxSitePassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxSitePassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxSitePassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxSitePassword.ForeColor = System.Drawing.Color.White;
             this.TxtBxSitePassword.Location = new System.Drawing.Point(430, 40);
@@ -641,7 +641,7 @@
             // 
             // BtnSiteSignIn
             // 
-            this.BtnSiteSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnSiteSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnSiteSignIn.BorderColor = System.Drawing.Color.Gray;
             this.BtnSiteSignIn.ForeColor = System.Drawing.Color.White;
             this.BtnSiteSignIn.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -657,7 +657,7 @@
             // 
             // BtnSiteSignOut
             // 
-            this.BtnSiteSignOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnSiteSignOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnSiteSignOut.BorderColor = System.Drawing.Color.Gray;
             this.BtnSiteSignOut.ForeColor = System.Drawing.Color.White;
             this.BtnSiteSignOut.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -685,7 +685,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Controls.Add(this.panel5);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);

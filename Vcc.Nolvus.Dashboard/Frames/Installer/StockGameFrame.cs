@@ -203,7 +203,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
                                           e.Bounds,
                                           e.Index,
                                           e.State ^ DrawItemState.Selected,
-                                          Color.FromArgb(54,54,54),
+                                          Color.FromArgb(50, 60, 53),
                                           Color.Orange);
             
             e.DrawBackground();            

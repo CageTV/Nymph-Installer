@@ -74,7 +74,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Manager.ENB.v6
         {
             ENBListBox.Visible = false;
 
-            var Back = Color.FromArgb(54, 54, 54);
+            var Back = Color.FromArgb(50, 60, 53);
 
             var Host = new Panel { Dock = DockStyle.Fill, BackColor = Back };
 

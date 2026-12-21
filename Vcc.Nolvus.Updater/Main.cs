@@ -258,10 +258,10 @@ namespace Vcc.Nolvus.Updater
             this.Style.TitleBar.HelpButtonPressedBackColor = Color.DarkOrange;
             this.Style.TitleBar.CloseButtonPressedBackColor = Color.DarkOrange;
 
-            this.Style.TitleBar.BackColor = Color.FromArgb(54, 54, 54);
-            this.Style.TitleBar.IconBackColor = Color.FromArgb(54, 54, 54);
+            this.Style.TitleBar.BackColor = Color.FromArgb(50, 60, 53);
+            this.Style.TitleBar.IconBackColor = Color.FromArgb(50, 60, 53);
             this.Style.TitleBar.Height = 50;
-            this.Style.BackColor = Color.FromArgb(54, 54, 54);            
+            this.Style.BackColor = Color.FromArgb(50, 60, 53);            
 
             MessageBar = new MessageBar();
             MessageBar.Width = 3000;

@@ -37,7 +37,7 @@ namespace Vcc.Nolvus.Dashboard.Controls
                 ErrorPanel.Top = Top;
                 ErrorPanel.Left = Left;
 
-                ErrorPanel.BackColor = Color.FromArgb(50, 54, 54, 54);
+                ErrorPanel.BackColor = Color.FromArgb(50, 50, 60, 53);
                 ErrorPanel.Width = this.Width;
 
 

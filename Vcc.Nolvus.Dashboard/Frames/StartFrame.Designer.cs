@@ -48,7 +48,7 @@
             // StartFrame
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Controls.Add(this.pictureBox1);
             this.Name = "StartFrame";
             this.Size = new System.Drawing.Size(678, 437);

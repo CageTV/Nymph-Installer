@@ -44,7 +44,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Settings
             // 
             // TxtBxPassword
             // 
-            this.TxtBxPassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxPassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxPassword.ForeColor = System.Drawing.Color.White;
             this.TxtBxPassword.Location = new System.Drawing.Point(130, 90);
@@ -55,7 +55,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Settings
             // 
             // TxtBxUserName
             // 
-            this.TxtBxUserName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxUserName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxUserName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxUserName.ForeColor = System.Drawing.Color.White;
             this.TxtBxUserName.Location = new System.Drawing.Point(130, 54);
@@ -96,7 +96,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Settings
             // BtnPrevious
             // 
             this.BtnPrevious.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnPrevious.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnPrevious.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnPrevious.BorderColor = System.Drawing.Color.Gray;
             this.BtnPrevious.ForeColor = System.Drawing.Color.White;
             this.BtnPrevious.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -113,7 +113,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Settings
             // BtnContinue
             // 
             this.BtnContinue.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnContinue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnContinue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnContinue.BorderColor = System.Drawing.Color.Gray;
             this.BtnContinue.ForeColor = System.Drawing.Color.White;
             this.BtnContinue.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -139,7 +139,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Settings
             // 
             // BtnSignIn
             // 
-            this.BtnSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnSignIn.BorderColor = System.Drawing.Color.Gray;
             this.BtnSignIn.ForeColor = System.Drawing.Color.White;
             this.BtnSignIn.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -175,7 +175,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Settings
             // 
             // TxtBxToken
             // 
-            this.TxtBxToken.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxToken.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxToken.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxToken.ForeColor = System.Drawing.Color.White;
             this.TxtBxToken.Location = new System.Drawing.Point(160, 163);
@@ -188,7 +188,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Settings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Controls.Add(this.TxtBxToken);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.LblSignStatus);

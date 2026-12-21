@@ -26,7 +26,7 @@ namespace Vcc.Nolvus.Components.Controls
 
             DrawMode = DrawMode.OwnerDrawFixed;
             ItemHeight = 35;
-            BackColor = Color.FromArgb(54, 54, 54);
+            BackColor = Color.FromArgb(50, 60, 53);
             SelectionMode = SelectionMode.None;                                                            
         }        
 

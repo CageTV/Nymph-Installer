@@ -108,7 +108,7 @@
             // BtnBack
             // 
             this.BtnBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBack.BorderColor = System.Drawing.Color.Gray;
             this.BtnBack.ForeColor = System.Drawing.Color.White;
             this.BtnBack.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -125,7 +125,7 @@
             // 
             this.PnlHeader.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.PnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.PnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.PnlHeader.Controls.Add(this.LblMO2Profile);
             this.PnlHeader.Controls.Add(this.DrpDwnLstProfiles);
             this.PnlHeader.Controls.Add(this.LblHeader);
@@ -199,7 +199,7 @@
             // BtnExpand
             // 
             this.BtnExpand.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnExpand.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnExpand.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnExpand.BorderColor = System.Drawing.Color.Gray;
             this.BtnExpand.ForeColor = System.Drawing.Color.White;
             this.BtnExpand.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -215,7 +215,7 @@
             // BtnCollapse
             // 
             this.BtnCollapse.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnCollapse.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnCollapse.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnCollapse.BorderColor = System.Drawing.Color.Gray;
             this.BtnCollapse.ForeColor = System.Drawing.Color.White;
             this.BtnCollapse.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -231,7 +231,7 @@
             // BtnPlay
             // 
             this.BtnPlay.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnPlay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnPlay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnPlay.BorderColor = System.Drawing.Color.Gray;
             this.BtnPlay.ForeColor = System.Drawing.Color.White;
             this.BtnPlay.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -247,7 +247,7 @@
             // BtnSettings
             // 
             this.BtnSettings.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnSettings.BorderColor = System.Drawing.Color.Gray;
             this.BtnSettings.ForeColor = System.Drawing.Color.White;
             this.BtnSettings.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -263,7 +263,7 @@
             // BtnLoadOrder
             // 
             this.BtnLoadOrder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnLoadOrder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnLoadOrder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnLoadOrder.BorderColor = System.Drawing.Color.Gray;
             this.BtnLoadOrder.ForeColor = System.Drawing.Color.White;
             this.BtnLoadOrder.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -279,7 +279,7 @@
             // BtnReport
             // 
             this.BtnReport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnReport.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnReport.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnReport.BorderColor = System.Drawing.Color.Gray;
             this.BtnReport.ForeColor = System.Drawing.Color.White;
             this.BtnReport.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -325,7 +325,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Controls.Add(this.PicBoxLoading);
             this.Controls.Add(this.BtnSettings);
             this.Controls.Add(this.BtnPlay);

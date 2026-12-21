@@ -31,9 +31,9 @@ namespace Vcc.Nolvus.GrassCache
             Style.TitleBar.HelpButtonPressedBackColor = Color.DarkOrange;
             Style.TitleBar.CloseButtonPressedBackColor = Color.DarkOrange;
 
-            Style.TitleBar.BackColor = Color.FromArgb(54, 54, 54);
-            Style.TitleBar.IconBackColor = Color.FromArgb(54, 54, 54);
-            Style.BackColor = Color.FromArgb(54, 54, 54);
+            Style.TitleBar.BackColor = Color.FromArgb(50, 60, 53);
+            Style.TitleBar.IconBackColor = Color.FromArgb(50, 60, 53);
+            Style.BackColor = Color.FromArgb(50, 60, 53);
 
             var Seasons = new List<string>();
 

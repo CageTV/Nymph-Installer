@@ -66,7 +66,7 @@
             // BtnBrowseOutputPath
             // 
             this.BtnBrowseOutputPath.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnBrowseOutputPath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBrowseOutputPath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBrowseOutputPath.BorderColor = System.Drawing.Color.White;
             this.BtnBrowseOutputPath.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
             this.BtnBrowseOutputPath.ForeColor = System.Drawing.Color.Orange;
@@ -82,7 +82,7 @@
             // BtnBrowseSkyrimPath
             // 
             this.BtnBrowseSkyrimPath.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnBrowseSkyrimPath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBrowseSkyrimPath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBrowseSkyrimPath.BorderColor = System.Drawing.Color.White;
             this.BtnBrowseSkyrimPath.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
             this.BtnBrowseSkyrimPath.ForeColor = System.Drawing.Color.Orange;
@@ -99,7 +99,7 @@
             // 
             this.TxtBxOutputDir.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.TxtBxOutputDir.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxOutputDir.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxOutputDir.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxOutputDir.ForeColor = System.Drawing.Color.White;
             this.TxtBxOutputDir.Location = new System.Drawing.Point(125, 49);
@@ -111,7 +111,7 @@
             // 
             this.TxtBxSkyrimDir.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.TxtBxSkyrimDir.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxSkyrimDir.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxSkyrimDir.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxSkyrimDir.ForeColor = System.Drawing.Color.White;
             this.TxtBxSkyrimDir.Location = new System.Drawing.Point(125, 16);
@@ -154,7 +154,7 @@
             this.LstBxOutput.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.LstBxOutput.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.LstBxOutput.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.LstBxOutput.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.LstBxOutput.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.LstBxOutput.ForeColor = System.Drawing.Color.White;
@@ -191,7 +191,7 @@
             // 
             this.ProgressBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.ProgressBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.ProgressBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.ProgressBar.BackMultipleColors = new System.Drawing.Color[] {
         System.Drawing.Color.Empty};
             this.ProgressBar.BackSegments = false;
@@ -222,7 +222,7 @@
             // BtnDowngrade
             // 
             this.BtnDowngrade.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnDowngrade.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnDowngrade.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnDowngrade.BorderColor = System.Drawing.Color.White;
             this.BtnDowngrade.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
             this.BtnDowngrade.ForeColor = System.Drawing.Color.White;
@@ -239,7 +239,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.ClientSize = new System.Drawing.Size(767, 635);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel3);
@@ -248,7 +248,7 @@
             this.IconSize = new System.Drawing.Size(32, 32);
             this.Name = "Main";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Style.MdiChild.IconHorizontalAlignment = System.Windows.Forms.HorizontalAlignment.Center;
             this.Style.MdiChild.IconVerticalAlignment = System.Windows.Forms.VisualStyles.VerticalAlignment.Center;
             this.Text = "Nymphs - Skyrim Downgrade Patcher";

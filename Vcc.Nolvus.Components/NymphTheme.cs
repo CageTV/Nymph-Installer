@@ -12,7 +12,7 @@ namespace Vcc.Nolvus.Components
         public static readonly Color Orange = Color.FromArgb(232, 122, 48);
         public static readonly Color OrangeHover = Color.FromArgb(250, 150, 76);
         public static readonly Color OrangeDark = Color.FromArgb(150, 74, 30);
-        public static readonly Color Background = Color.FromArgb(54, 54, 54);
+        public static readonly Color Background = Color.FromArgb(50, 60, 53);
         public static readonly Color BackgroundDark = Color.FromArgb(35, 35, 35);
         public static readonly Color Border = Color.FromArgb(70, 70, 70);
     }

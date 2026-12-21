@@ -58,7 +58,7 @@
             // 
             this.TxtBxGrassCacheFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.TxtBxGrassCacheFolder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxGrassCacheFolder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxGrassCacheFolder.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxGrassCacheFolder.ForeColor = System.Drawing.Color.White;
             this.TxtBxGrassCacheFolder.Location = new System.Drawing.Point(156, 17);
@@ -69,7 +69,7 @@
             // BtnBrowseGrassCache
             // 
             this.BtnBrowseGrassCache.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnBrowseGrassCache.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBrowseGrassCache.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBrowseGrassCache.BorderColor = System.Drawing.Color.White;
             this.BtnBrowseGrassCache.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
             this.BtnBrowseGrassCache.ForeColor = System.Drawing.Color.Orange;
@@ -85,7 +85,7 @@
             // BtnBrowseCombinedGrassCache
             // 
             this.BtnBrowseCombinedGrassCache.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnBrowseCombinedGrassCache.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBrowseCombinedGrassCache.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBrowseCombinedGrassCache.BorderColor = System.Drawing.Color.White;
             this.BtnBrowseCombinedGrassCache.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
             this.BtnBrowseCombinedGrassCache.ForeColor = System.Drawing.Color.Orange;
@@ -102,7 +102,7 @@
             // 
             this.TxtBxCombinedGrassCacheFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.TxtBxCombinedGrassCacheFolder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtBxCombinedGrassCacheFolder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtBxCombinedGrassCacheFolder.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtBxCombinedGrassCacheFolder.ForeColor = System.Drawing.Color.White;
             this.TxtBxCombinedGrassCacheFolder.Location = new System.Drawing.Point(156, 47);
@@ -124,7 +124,7 @@
             // 
             this.ProgressBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.ProgressBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.ProgressBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.ProgressBar.BackMultipleColors = new System.Drawing.Color[] {
         System.Drawing.Color.Empty};
             this.ProgressBar.BackSegments = false;
@@ -155,7 +155,7 @@
             // BtnRename
             // 
             this.BtnRename.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnRename.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnRename.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnRename.BorderColor = System.Drawing.Color.White;
             this.BtnRename.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
             this.BtnRename.ForeColor = System.Drawing.Color.White;
@@ -194,7 +194,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.ClientSize = new System.Drawing.Size(550, 202);
             this.Controls.Add(this.DrpDwnLstSeasons);
             this.Controls.Add(this.label3);
@@ -210,7 +210,7 @@
             this.IconSize = new System.Drawing.Size(32, 32);
             this.Name = "Main";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Style.MdiChild.IconHorizontalAlignment = System.Windows.Forms.HorizontalAlignment.Center;
             this.Style.MdiChild.IconVerticalAlignment = System.Windows.Forms.VisualStyles.VerticalAlignment.Center;
             this.Text = "Nymphs Grass Cache Seasons Renamer";

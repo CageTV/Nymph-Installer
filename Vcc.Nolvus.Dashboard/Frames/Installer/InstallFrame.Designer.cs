@@ -60,7 +60,7 @@
             // 
             // ModsBox
             // 
-            this.ModsBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.ModsBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.ModsBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.ModsBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ModsBox.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
@@ -77,7 +77,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Controls.Add(this.ModsPanel);
             this.Name = "InstallFrame";
             this.Size = new System.Drawing.Size(987, 659);

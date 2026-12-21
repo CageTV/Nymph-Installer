@@ -29,7 +29,7 @@ namespace Vcc.Nolvus.Components.Controls
 
             DrawMode = DrawMode.OwnerDrawFixed;
             ItemHeight = 40;
-            BackColor = Color.FromArgb(54, 54, 54);
+            BackColor = Color.FromArgb(50, 60, 53);
             SelectionMode = SelectionMode.One;                                                            
         }        
 
@@ -117,7 +117,7 @@ namespace Vcc.Nolvus.Components.Controls
             //Rectangle VersionRect = new Rectangle(new Point(4, 6 + Top), new Size(40, 15));
             Rectangle VersionRect = new Rectangle(new Point(3, 5 + Top), new Size(40, 15));
 
-            e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(54, 54, 54)), VersionRect);
+            e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(50, 60, 53)), VersionRect);
             e.Graphics.DrawString(string.Format("v {0}", ENBPreset.Version), VersionFont, Brushes.White, 6, 7 + Top);
 
             e.Graphics.DrawRectangle(Pens.Silver, 3, 5 + Top, 150, 95);

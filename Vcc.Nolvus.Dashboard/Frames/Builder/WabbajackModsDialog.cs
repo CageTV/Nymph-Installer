@@ -58,7 +58,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Builder
             ShowInTaskbar = false;
             ClientSize = new Size(780, 580);
             MinimumSize = new Size(580, 420);
-            BackColor = Color.FromArgb(54, 54, 54);
+            BackColor = Color.FromArgb(50, 60, 53);
             ForeColor = Color.White;
             Font = new Font("Segoe UI", 9F);
 
@@ -113,7 +113,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Builder
             _Grid.DefaultCellStyle.ForeColor = Color.White;
             _Grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(80, 80, 80);
             _Grid.DefaultCellStyle.SelectionForeColor = Color.White;
-            _Grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(54, 54, 54);
+            _Grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(50, 60, 53);
             _Grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
 
             var colInclude = new DataGridViewCheckBoxColumn
@@ -206,7 +206,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Builder
                 Location = new Point(x, y),
                 Size = new Size(width, 32),
                 FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(54, 54, 54),
+                BackColor = Color.FromArgb(50, 60, 53),
                 ForeColor = Color.White,
                 UseVisualStyleBackColor = false,
                 Font = new Font("Segoe UI Semibold", 9F)

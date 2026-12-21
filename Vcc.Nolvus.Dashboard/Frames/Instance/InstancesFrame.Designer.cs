@@ -53,7 +53,7 @@
             this.InstancesPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.InstancesPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.InstancesPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.InstancesPanel.ContainerFrame = null;
             this.InstancesPanel.Location = new System.Drawing.Point(3, 3);
             this.InstancesPanel.Name = "InstancesPanel";
@@ -63,7 +63,7 @@
             // BtnNewInstance
             // 
             this.BtnNewInstance.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnNewInstance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnNewInstance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnNewInstance.BorderColor = System.Drawing.Color.Gray;
             this.BtnNewInstance.ForeColor = System.Drawing.Color.White;
             this.BtnNewInstance.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -79,7 +79,7 @@
             // BtnDiscord
             // 
             this.BtnDiscord.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnDiscord.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnDiscord.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnDiscord.BorderColor = System.Drawing.Color.Gray;
             this.BtnDiscord.ForeColor = System.Drawing.Color.White;
             this.BtnDiscord.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -95,7 +95,7 @@
             // BtnDonate
             // 
             this.BtnDonate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnDonate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnDonate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnDonate.BorderColor = System.Drawing.Color.Gray;
             this.BtnDonate.ForeColor = System.Drawing.Color.White;
             this.BtnDonate.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -111,7 +111,7 @@
             // BtnPatreon
             // 
             this.BtnPatreon.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnPatreon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnPatreon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnPatreon.BorderColor = System.Drawing.Color.Gray;
             this.BtnPatreon.ForeColor = System.Drawing.Color.White;
             this.BtnPatreon.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -128,7 +128,7 @@
             // BtnListBuilder
             // 
             this.BtnListBuilder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnListBuilder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnListBuilder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnListBuilder.BorderColor = System.Drawing.Color.Gray;
             this.BtnListBuilder.ForeColor = System.Drawing.Color.White;
             this.BtnListBuilder.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -144,7 +144,7 @@
             // BtnWabbajack
             // 
             this.BtnWabbajack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnWabbajack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnWabbajack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnWabbajack.BorderColor = System.Drawing.Color.Gray;
             this.BtnWabbajack.ForeColor = System.Drawing.Color.White;
             this.BtnWabbajack.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -161,7 +161,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Controls.Add(this.BtnPatreon);
             this.Controls.Add(this.BtnListBuilder);
             this.Controls.Add(this.BtnWabbajack);

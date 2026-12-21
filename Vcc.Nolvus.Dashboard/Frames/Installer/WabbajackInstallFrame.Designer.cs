@@ -57,7 +57,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             //
             this.LblStepText.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.LblStepText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.LblStepText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.LblStepText.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblStepText.ForeColor = System.Drawing.Color.White;
             this.LblStepText.Location = new System.Drawing.Point(3, 1);
@@ -102,7 +102,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             //
             this.TxtWabbajack.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.TxtWabbajack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtWabbajack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtWabbajack.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtWabbajack.ForeColor = System.Drawing.Color.White;
             this.TxtWabbajack.Location = new System.Drawing.Point(190, 14);
@@ -113,7 +113,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             // BtnBrowseWabbajack
             //
             this.BtnBrowseWabbajack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnBrowseWabbajack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBrowseWabbajack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBrowseWabbajack.BorderColor = System.Drawing.Color.Gray;
             this.BtnBrowseWabbajack.ForeColor = System.Drawing.Color.White;
             this.BtnBrowseWabbajack.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -139,7 +139,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             //
             this.TxtUrl.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.TxtUrl.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtUrl.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtUrl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtUrl.ForeColor = System.Drawing.Color.White;
             this.TxtUrl.Location = new System.Drawing.Point(190, 45);
@@ -160,7 +160,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             //
             this.TxtInstall.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.TxtInstall.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtInstall.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtInstall.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtInstall.ForeColor = System.Drawing.Color.White;
             this.TxtInstall.Location = new System.Drawing.Point(190, 76);
@@ -171,7 +171,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             // BtnBrowseInstall
             //
             this.BtnBrowseInstall.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnBrowseInstall.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBrowseInstall.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBrowseInstall.BorderColor = System.Drawing.Color.Gray;
             this.BtnBrowseInstall.ForeColor = System.Drawing.Color.White;
             this.BtnBrowseInstall.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -197,7 +197,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             //
             this.TxtDownloads.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.TxtDownloads.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.TxtDownloads.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.TxtDownloads.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TxtDownloads.ForeColor = System.Drawing.Color.White;
             this.TxtDownloads.Location = new System.Drawing.Point(190, 107);
@@ -208,7 +208,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             // BtnBrowseDownloads
             //
             this.BtnBrowseDownloads.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnBrowseDownloads.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBrowseDownloads.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBrowseDownloads.BorderColor = System.Drawing.Color.Gray;
             this.BtnBrowseDownloads.ForeColor = System.Drawing.Color.White;
             this.BtnBrowseDownloads.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -264,7 +264,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             // BtnInstall
             //
             this.BtnInstall.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.BtnInstall.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnInstall.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnInstall.BorderColor = System.Drawing.Color.Gray;
             this.BtnInstall.ForeColor = System.Drawing.Color.White;
             this.BtnInstall.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -280,7 +280,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             // BtnStop
             //
             this.BtnStop.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.BtnStop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnStop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnStop.BorderColor = System.Drawing.Color.Gray;
             this.BtnStop.ForeColor = System.Drawing.Color.White;
             this.BtnStop.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -297,7 +297,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             // BtnPlay
             //
             this.BtnPlay.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.BtnPlay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnPlay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnPlay.BorderColor = System.Drawing.Color.Gray;
             this.BtnPlay.ForeColor = System.Drawing.Color.White;
             this.BtnPlay.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -314,7 +314,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             // BtnOpenFolder
             //
             this.BtnOpenFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.BtnOpenFolder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnOpenFolder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnOpenFolder.BorderColor = System.Drawing.Color.Gray;
             this.BtnOpenFolder.ForeColor = System.Drawing.Color.White;
             this.BtnOpenFolder.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -330,7 +330,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             // BtnBack
             //
             this.BtnBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnBack.BorderColor = System.Drawing.Color.Gray;
             this.BtnBack.ForeColor = System.Drawing.Color.White;
             this.BtnBack.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -347,7 +347,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Controls.Add(this.pnlForm);
             this.Controls.Add(this.pnlLog);
             this.Controls.Add(this.LblStepText);

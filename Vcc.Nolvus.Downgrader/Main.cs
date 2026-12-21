@@ -46,9 +46,9 @@ namespace Vcc.Nolvus.Downgrader
             Style.TitleBar.HelpButtonPressedBackColor = Color.DarkOrange;
             Style.TitleBar.CloseButtonPressedBackColor = Color.DarkOrange;
 
-            Style.TitleBar.BackColor = Color.FromArgb(54, 54, 54);
-            Style.TitleBar.IconBackColor = Color.FromArgb(54, 54, 54);                        
-            Style.BackColor = Color.FromArgb(54, 54, 54);
+            Style.TitleBar.BackColor = Color.FromArgb(50, 60, 53);
+            Style.TitleBar.IconBackColor = Color.FromArgb(50, 60, 53);                        
+            Style.BackColor = Color.FromArgb(50, 60, 53);
 
             Padding = new Padding(15, 15, 15, 15);
             
@@ -71,7 +71,7 @@ namespace Vcc.Nolvus.Downgrader
                                           e.Bounds,
                                           e.Index,
                                           e.State ^ DrawItemState.Selected,
-                                          Color.FromArgb(54, 54, 54),
+                                          Color.FromArgb(50, 60, 53),
                                           Color.Orange);
 
             e.DrawBackground();

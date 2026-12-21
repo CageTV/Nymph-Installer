@@ -57,7 +57,7 @@
             // BtnFix
             // 
             this.BtnFix.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnFix.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnFix.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnFix.BorderColor = System.Drawing.Color.Gray;
             this.BtnFix.ForeColor = System.Drawing.Color.White;
             this.BtnFix.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -97,7 +97,7 @@
             // BtnRetry
             // 
             this.BtnRetry.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnRetry.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BtnRetry.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.BtnRetry.BorderColor = System.Drawing.Color.Gray;
             this.BtnRetry.ForeColor = System.Drawing.Color.White;
             this.BtnRetry.Font = new System.Drawing.Font("Segoe UI Semibold", 9F);
@@ -124,7 +124,7 @@
             // 
             // ErrorsPanel
             // 
-            this.ErrorsPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.ErrorsPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.ErrorsPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ErrorsPanel.Location = new System.Drawing.Point(0, 0);
             this.ErrorsPanel.Name = "ErrorsPanel";
@@ -136,7 +136,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(54)))), ((int)(((byte)(54)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(60)))), ((int)(((byte)(53)))));
             this.Controls.Add(this.ModsPanel);
             this.Name = "ErrorSummaryFrame";
             this.Size = new System.Drawing.Size(987, 659);
