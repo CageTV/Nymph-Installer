@@ -255,6 +255,15 @@ namespace Vcc.Nolvus.Package.Files
             await DownloadFileDirect(Link, OnProgress);
         }
 
+        /* The installer writes CRC32 without leading zeros ("19A6F8D"); packages may hold them ("019A6F8D"). */
+        private static bool SameCRC(string Expected, string Actual)
+        {
+            string A = (Expected ?? string.Empty).Trim().TrimStart('0');
+            string B = (Actual ?? string.Empty).Trim().TrimStart('0');
+
+            return string.Equals(A, B, StringComparison.OrdinalIgnoreCase);
+        }
+
         public async Task<bool> CRCCheck(Action<string, int> HashProgress = null)
         {
             return await Task.Run(async () =>
@@ -267,7 +276,7 @@ namespace Vcc.Nolvus.Package.Files
 
                     var FileCRC32 = await ServiceSingleton.Files.GetCRC32(FileInfo, HashProgress);
 
-                    if (CRC32 == string.Empty || !FileInfo.Exists || FileInfo.Length == 0 || (CRC32 != string.Empty && CRC32 != FileCRC32))
+                    if (CRC32 == string.Empty || !FileInfo.Exists || FileInfo.Length == 0 || !SameCRC(CRC32, FileCRC32))
                     {
                         ServiceSingleton.Logger.Log(string.Format("CRC check failed for file {0} ==> {1} should be {2} ", FileName, FileCRC32, CRC32));
                         ServiceSingleton.Logger.Log(string.Format("Deleting bad file {0}", FileName));

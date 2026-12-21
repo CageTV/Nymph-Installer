@@ -55,6 +55,12 @@ DEFAULT_MO2 = {
 }
 
 
+
+def nolvus_crc(value):
+    """CRC32 as the installer writes it: upper-case hex without leading zeros (it compares the text)."""
+    v = str(value or "").strip().upper().lstrip("0")
+    return v or "0"
+
 def emit(line=""):
     print(line, flush=True)
 
@@ -444,7 +450,7 @@ def build_xml(groups, info_by_name, version, domain, mo2, esps):
     ET.SubElement(sf, "Name").text = mo2["file"]
     ET.SubElement(sf, "FileName").text = mo2["file"]
     ET.SubElement(sf, "Size").text = str(mo2["size"])
-    ET.SubElement(sf, "CRC32").text = mo2["crc"]
+    ET.SubElement(sf, "CRC32").text = nolvus_crc(mo2["crc"])
     ET.SubElement(sf, "DownloadLink").text = mo2["url"]
     ET.SubElement(sf, "MirrorDownloadLink").text = ""
 
@@ -487,7 +493,7 @@ def build_xml(groups, info_by_name, version, domain, mo2, esps):
             ET.SubElement(fn, "Name").text = info["fileName"]
             ET.SubElement(fn, "FileName").text = info["fileName"]
             ET.SubElement(fn, "Size").text = str(info["size"])
-            ET.SubElement(fn, "CRC32").text = info["crc32"]
+            ET.SubElement(fn, "CRC32").text = nolvus_crc(info["crc32"])
             ET.SubElement(fn, "DownloadLink").text = info["downloadLink"]
             ET.SubElement(fn, "MirrorDownloadLink").text = info["mirrorLink"]
             if info["fileType"] == "NexusModFile":
