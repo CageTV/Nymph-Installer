@@ -99,6 +99,7 @@
     <Compile Include="Rules\EnvironmentSettingsRule.cs" />
     <Compile Include="Mods\Esp.cs" />
     <Compile Include="Rules\FileCopy.cs" />
+    <Compile Include="Rules\GameFileCopy.cs" />
     <Compile Include="Conditions\FileExistsCondition.cs" />
     <Compile Include="Conditions\FileSizeCondition.cs" />
     <Compile Include="Rules\HideRule.cs" />
