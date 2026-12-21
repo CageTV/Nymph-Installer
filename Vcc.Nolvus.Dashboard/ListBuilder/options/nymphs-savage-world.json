@@ -1,136 +1,168 @@
 {
-  "_about": "Nymphs Savage World: MO2 mods tied to installer options. Values must match the choices set on nymphnerds.com (Admin > Installer).",
-  "Nymphs -DLSS 5 -50 series": {
-    "option": "AntiAliasing",
-    "value": "DLSS5_50"
-  },
-  "Nymphs -DLSS 5 -40 series": {
-    "option": "AntiAliasing",
-    "value": "DLSS5_40"
-  },
-  "WIDESCREEN 21.9 users only option": {
-    "option": "Ratio",
-    "value": "21:9"
-  },
-  "Soulsy HUD": {
-    "option": "UI",
-    "value": "Soulsy HUD"
-  },
-  "SoulsyHUD_0.16.10_Skyrim_1.7.104.0": {
-    "option": "UI",
-    "value": "Soulsy HUD"
-  },
-  "QuickLoot IE - A QuickLoot EE Fork": {
-    "option": "UI",
-    "value": "QuickLoot IE"
-  },
-  "Untarnished UI - QuickLootIE Patch": {
-    "option": "UI",
-    "value": "QuickLoot IE"
-  },
-  "Hotkey Reminder Gamepad edition": {
-    "option": "Controller",
-    "value": "TRUE"
-  },
-  "Navi cursor": {
-    "option": "Controller",
-    "value": "TRUE"
-  },
-  "Nymphs -CS": {
-    "option": "Effects",
-    "value": "NYMPHSCS"
-  },
-  "Open Shaders": {
-    "option": "Shader",
-    "value": "Open Shaders"
-  },
-  "_extra": [
+ "_about": "Nymphs Savage World: MO2 mods tied to installer options. Values must match the choices set on nymphnerds.com (Admin > Installer).",
+ "Nymphs -DLSS 5 -50 series": {
+  "option": "AntiAliasing",
+  "value": "DLSS5_50"
+ },
+ "Nymphs -DLSS 5 -40 series": {
+  "option": "AntiAliasing",
+  "value": "DLSS5_40"
+ },
+ "WIDESCREEN 21.9 users only option": {
+  "option": "Ratio",
+  "value": "21:9"
+ },
+ "Soulsy HUD": {
+  "option": "UI",
+  "value": "Soulsy HUD"
+ },
+ "SoulsyHUD_0.16.10_Skyrim_1.7.104.0": {
+  "option": "UI",
+  "value": "Soulsy HUD"
+ },
+ "QuickLoot IE - A QuickLoot EE Fork": {
+  "option": "UI",
+  "value": "QuickLoot IE"
+ },
+ "Untarnished UI - QuickLootIE Patch": {
+  "option": "UI",
+  "value": "QuickLoot IE"
+ },
+ "Hotkey Reminder Gamepad edition": {
+  "option": "Controller",
+  "value": "TRUE"
+ },
+ "Navi cursor": {
+  "option": "Controller",
+  "value": "TRUE"
+ },
+ "Nymphs -CS": {
+  "option": "Effects",
+  "value": "NYMPHSCS"
+ },
+ "Open Shaders": {
+  "option": "Shader",
+  "value": "Open Shaders"
+ },
+ "_extra": [
+  {
+   "name": "Nymphs Shader",
+   "after": "Open Shaders",
+   "version": "1.0.4",
+   "fileName": "NymphsShader-1.0.4.7z",
+   "size": 91822645,
+   "crc32": "354DEFD8",
+   "downloadLink": "https://github.com/CageTV/Nymphs-Shader/releases/download/nymphs-v1.0.4/NymphsShader-1.0.4.7z",
+   "rules": [
     {
-      "name": "Nymphs Shader",
-      "after": "Open Shaders",
-      "version": "1.0.4",
-      "fileName": "NymphsShader-1.0.4.7z",
-      "size": 91822645,
-      "crc32": "354DEFD8",
-      "downloadLink": "https://github.com/CageTV/Nymphs-Shader/releases/download/nymphs-v1.0.4/NymphsShader-1.0.4.7z",
-      "rules": [
-        {
-          "Type": "DirectoryCopy",
-          "Source": "Interface",
-          "Destination": 0,
-          "DestinationDirectory": "Interface",
-          "IncludeRootDirectory": false
-        },
-        {
-          "Type": "DirectoryCopy",
-          "Source": "ParticleLights",
-          "Destination": 0,
-          "DestinationDirectory": "ParticleLights",
-          "IncludeRootDirectory": false
-        },
-        {
-          "Type": "DirectoryCopy",
-          "Source": "Renderdoc",
-          "Destination": 0,
-          "DestinationDirectory": "Renderdoc",
-          "IncludeRootDirectory": false
-        },
-        {
-          "Type": "DirectoryCopy",
-          "Source": "SKSE",
-          "Destination": 0,
-          "DestinationDirectory": "SKSE",
-          "IncludeRootDirectory": false
-        },
-        {
-          "Type": "DirectoryCopy",
-          "Source": "Shaders",
-          "Destination": 0,
-          "DestinationDirectory": "Shaders",
-          "IncludeRootDirectory": false
-        },
-        {
-          "Type": "DirectoryCopy",
-          "Source": "Textures",
-          "Destination": 0,
-          "DestinationDirectory": "Textures",
-          "IncludeRootDirectory": false
-        },
-        {
-          "Type": "DirectoryCopy",
-          "Source": "meshes",
-          "Destination": 0,
-          "DestinationDirectory": "meshes",
-          "IncludeRootDirectory": false
-        },
-        {
-          "Type": "FileCopy",
-          "Source": "THIRDPARTY.txt",
-          "Destination": 0,
-          "DestinationDirectory": "",
-          "NewFileName": ""
-        },
-        {
-          "Type": "FileCopy",
-          "Source": "TerrainHelper.esp",
-          "Destination": 0,
-          "DestinationDirectory": "",
-          "NewFileName": ""
-        },
-        {
-          "Type": "DirectoryCopy",
-          "Source": "Nymphs Effect 11",
-          "Destination": 0,
-          "DestinationDirectory": "",
-          "IncludeRootDirectory": false
-        }
-      ],
-      "conditions": [
-        {
-          "option": "Shader",
-          "value": "Nymphs Shader"
-        }
-      ]
+     "Type": "DirectoryCopy",
+     "Source": "Interface",
+     "Destination": 0,
+     "DestinationDirectory": "Interface",
+     "IncludeRootDirectory": false
+    },
+    {
+     "Type": "DirectoryCopy",
+     "Source": "ParticleLights",
+     "Destination": 0,
+     "DestinationDirectory": "ParticleLights",
+     "IncludeRootDirectory": false
+    },
+    {
+     "Type": "DirectoryCopy",
+     "Source": "Renderdoc",
+     "Destination": 0,
+     "DestinationDirectory": "Renderdoc",
+     "IncludeRootDirectory": false
+    },
+    {
+     "Type": "DirectoryCopy",
+     "Source": "SKSE",
+     "Destination": 0,
+     "DestinationDirectory": "SKSE",
+     "IncludeRootDirectory": false
+    },
+    {
+     "Type": "DirectoryCopy",
+     "Source": "Shaders",
+     "Destination": 0,
+     "DestinationDirectory": "Shaders",
+     "IncludeRootDirectory": false
+    },
+    {
+     "Type": "DirectoryCopy",
+     "Source": "Textures",
+     "Destination": 0,
+     "DestinationDirectory": "Textures",
+     "IncludeRootDirectory": false
+    },
+    {
+     "Type": "DirectoryCopy",
+     "Source": "meshes",
+     "Destination": 0,
+     "DestinationDirectory": "meshes",
+     "IncludeRootDirectory": false
+    },
+    {
+     "Type": "FileCopy",
+     "Source": "THIRDPARTY.txt",
+     "Destination": 0,
+     "DestinationDirectory": "",
+     "NewFileName": ""
+    },
+    {
+     "Type": "FileCopy",
+     "Source": "TerrainHelper.esp",
+     "Destination": 0,
+     "DestinationDirectory": "",
+     "NewFileName": ""
+    },
+    {
+     "Type": "DirectoryCopy",
+     "Source": "Nymphs Effect 11",
+     "Destination": 0,
+     "DestinationDirectory": "",
+     "IncludeRootDirectory": false
     }
-  ]
+   ],
+   "conditions": [
+    {
+     "option": "Shader",
+     "value": "Nymphs Shader"
+    }
+   ]
+  },
+  {
+   "name": "Tabula Weather Look",
+   "after": "Nymphs Shader",
+   "version": "1.0.1",
+   "fileName": "Tabula Weather Look 201162 1.0.1 2026-12-02T20-02Z uhRBK8wph.zip",
+   "size": 17089,
+   "crc32": "F763C12A",
+   "downloadLink": "https://www.nexusmods.com/skyrimspecialedition/mods/201162",
+   "nexusModId": 201162,
+   "nexusFileId": 849533,
+   "conditions": [
+    {
+     "option": "Effects",
+     "value": "TABULA"
+    }
+   ]
+  },
+  {
+   "name": "Effects 11 Claude",
+   "after": "Nymphs Shader",
+   "version": "0.1.0",
+   "fileName": "Effects11Claude-0.1.0.zip",
+   "size": 9864682,
+   "crc32": "BB927630",
+   "downloadLink": "https://github.com/CageTV/Effects-11-Claude/releases/download/v0.1.0/Effects11Claude-0.1.0.zip",
+   "conditions": [
+    {
+     "option": "Effects",
+     "value": "E11C"
+    }
+   ]
+  }
+ ]
 }

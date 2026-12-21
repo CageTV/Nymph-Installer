@@ -34,6 +34,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
         public const string EffectsOption = "Effects";
         public const string ShaderOption = "Shader";
 
+        private List<INolvusOptionChoiceDTO> AllChoices = new List<INolvusOptionChoiceDTO>();
         private List<INolvusOptionChoiceDTO> Choices = new List<INolvusOptionChoiceDTO>();
         private List<INolvusOptionChoiceDTO> Shaders = new List<INolvusOptionChoiceDTO>();
         private bool Loading;
@@ -65,15 +66,68 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
 
                     if (FromServer != null)
                     {
-                        Choices = FromServer.ToList();
+                        AllChoices = FromServer.ToList();
                     }
                 }
             }
             catch (Exception Ex)
             {
                 ServiceSingleton.Logger.Log("Could not load the visual presets: " + Ex.Message);
-                Choices = new List<INolvusOptionChoiceDTO>();
+                AllChoices = new List<INolvusOptionChoiceDTO>();
             }
+
+            /* The shader decides which looks can be used, so it is set up first. */
+            await LoadShadersAsync();
+
+            RefreshLooks();
+
+            Loading = false;
+        }
+
+        /* True when the choice has no requirement, or the option it names currently has the required value. */
+        private bool IsAllowed(INolvusOptionChoiceDTO Choice)
+        {
+            if (string.IsNullOrWhiteSpace(Choice.Requires))
+            {
+                return true;
+            }
+
+            var Options = ServiceSingleton.Instances.WorkingInstance.OptionsManager;
+
+            foreach (var Part in Choice.Requires.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                int Eq = Part.IndexOf('=');
+
+                if (Eq <= 0)
+                {
+                    continue;
+                }
+
+                string Name = Part.Substring(0, Eq).Trim();
+                string Value = Part.Substring(Eq + 1).Trim();
+
+                if (!Options.OptionExists(Name))
+                {
+                    continue;
+                }
+
+                if (!string.Equals(Options.GetOptionValue(Name, string.Empty), Value, StringComparison.OrdinalIgnoreCase))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /* Fills the Look list with the presets that work with the selected shader, keeping the current pick when it still fits. */
+        private void RefreshLooks()
+        {
+            var Instance = ServiceSingleton.Instances.WorkingInstance;
+            bool WasLoading = Loading;
+            Loading = true;
+
+            Choices = AllChoices.Where(IsAllowed).ToList();
 
             if (Choices.Count == 0)
             {
@@ -84,20 +138,17 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
             }
             else
             {
+                string Current = Instance.OptionsManager.GetOptionValue(EffectsOption, string.Empty);
+
                 DrpDwnLstENB.DataSource = Choices.Select(x => x.DisplayName).ToList();
                 DrpDwnLstENB.Enabled = Choices.Count > 1;
 
-                string Current = Instance.OptionsManager.GetOptionValue(EffectsOption, string.Empty);
                 int Index = Choices.FindIndex(x => x.Value == Current);
-
-                Loading = false;
                 DrpDwnLstENB.SelectedIndex = Index == -1 ? 0 : Index;
                 ShowChoice(Choices[DrpDwnLstENB.SelectedIndex]);
             }
 
-            await LoadShadersAsync();
-
-            Loading = false;
+            Loading = WasLoading;
         }
 
         /* Optional second choice: which shader plugin the list installs (e.g. Open Shaders or Nymphs Shader). */
@@ -150,6 +201,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
             }
 
             ServiceSingleton.Instances.WorkingInstance.OptionsManager.TrySetOptionValue(ShaderOption, Shaders[DrpDwnLstShader.SelectedIndex].Value);
+            RefreshLooks();
         }
 
         private void ShowDefaultImage()

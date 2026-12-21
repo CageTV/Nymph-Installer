@@ -250,7 +250,8 @@ def load_option_map(path):
 
 def load_extra_mods(path):
     """"_extra": [{"name", "after", "version", "fileName", "size", "crc32", "downloadLink",
-    "mirrorLink"?, "rules"? [...], "conditions"? [...], "match"? "all"|"any"}]"""
+    "mirrorLink"?, "rules"? [...], "conditions"? [...], "match"? "all"|"any",
+    "nexusModId"?, "nexusFileId"?, "domain"?}]  (with both Nexus ids the mod is a NexusMod)"""
     if not path:
         return []
     raw = json.loads(Path(path).read_text(encoding="utf-8-sig"))
@@ -260,9 +261,13 @@ def load_extra_mods(path):
             if key not in e:
                 raise ValueError("_extra entry %s needs %s" % (e.get("name", "?"), key))
         rules = e.get("rules", [])
+        nexus = bool(e.get("nexusModId") and e.get("nexusFileId"))
         result.append({
-            "name": e["name"], "after": e.get("after", ""), "type": "Mod", "fileType": "ModFile",
-            "domain": None, "nexusModId": None, "nexusFileId": None, "version": str(e["version"]),
+            "name": e["name"], "after": e.get("after", ""),
+            "type": "NexusMod" if nexus else "Mod", "fileType": "NexusModFile" if nexus else "ModFile",
+            "domain": e.get("domain", "skyrimspecialedition") if nexus else None,
+            "nexusModId": str(e["nexusModId"]) if nexus else None,
+            "nexusFileId": str(e["nexusFileId"]) if nexus else None, "version": str(e["version"]),
             "fileName": e["fileName"], "size": int(e["size"]), "crc32": str(e["crc32"]).upper(),
             "downloadLink": e["downloadLink"], "mirrorLink": e.get("mirrorLink", ""), "rules": rules,
             "counts": {"dircopy": sum(1 for r in rules if r["Type"] == "DirectoryCopy"),

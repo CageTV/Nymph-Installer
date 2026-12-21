@@ -17,6 +17,8 @@ namespace Vcc.Nolvus.Api.Installer.Library
         string Description { get; }
         string Image { get; }
         string DisplayName { get; }
+        /* "Option=Value": the choice is only offered when that option has that value (e.g. "Shader=Open Shaders"). */
+        string Requires { get; }
     }
 
     public class NolvusOptionChoiceObject : InstallerApiObject
@@ -26,6 +28,7 @@ namespace Vcc.Nolvus.Api.Installer.Library
         public string Name { get; set; }
         public string Description { get; set; }
         public string Image { get; set; }
+        public string Requires { get; set; }
         public string DisplayName { get { return string.IsNullOrWhiteSpace(Name) ? Value : Name; } }
     }
 
