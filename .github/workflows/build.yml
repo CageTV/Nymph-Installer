@@ -44,6 +44,10 @@ jobs:
           }
           Get-ChildItem Assemblies | Select-Object -ExpandProperty Name
 
+      # The installer embeds NymphLauncher.exe as a resource, so build the Launcher first.
+      - name: Build launcher
+        run: msbuild "Vcc.Nolvus.Launcher\Vcc.Nolvus.Launcher.csproj" /p:Configuration=Release /v:minimal
+
       - name: Build
         run: msbuild "Nymph Installer.sln" /p:Configuration=Release /p:Platform="Any CPU" /v:minimal
 
