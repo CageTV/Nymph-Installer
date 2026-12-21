@@ -118,10 +118,11 @@
             this.label5.ForeColor = System.Drawing.Color.Orange;
             this.label5.Location = new System.Drawing.Point(4, 55);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(431, 31);
+            this.label5.Size = new System.Drawing.Size(700, 62);
             this.label5.TabIndex = 34;
-            this.label5.Text = "Only work for nexus mods and not for other file hosting web sites Nymphs connects" +
-    " onto";
+            this.label5.Text = "This only picks the Nexus server used for mods hosted on Nexus Mods.\r\n" +
+    "The list package and the stock game (Skyrim 1.7.104.0 or 1.6.1170) always come from nymphnerds.com, " +
+    "and the Nymphs mods from nymphnerds.com and GitHub, whatever you pick here.";
             // 
             // DrpDwnLstDownLoc
             // 
