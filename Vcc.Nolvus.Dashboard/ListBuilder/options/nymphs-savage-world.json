@@ -1,0 +1,43 @@
+{
+  "_about": "Nymphs Savage World: MO2 mods tied to installer options. Values must match the choices set on nymphnerds.com (Admin > Installer).",
+  "Nymphs -DLSS 5 -50 series": {
+    "option": "AntiAliasing",
+    "value": "DLSS5_50"
+  },
+  "Nymphs -DLSS 5 -40 series": {
+    "option": "AntiAliasing",
+    "value": "DLSS5_40"
+  },
+  "WIDESCREEN 21.9 users only option": {
+    "option": "Ratio",
+    "value": "21:9"
+  },
+  "Soulsy HUD": {
+    "option": "UI",
+    "value": "Soulsy HUD"
+  },
+  "SoulsyHUD_0.16.10_Skyrim_1.7.104.0": {
+    "option": "UI",
+    "value": "Soulsy HUD"
+  },
+  "QuickLoot IE - A QuickLoot EE Fork": {
+    "option": "UI",
+    "value": "QuickLoot IE"
+  },
+  "Untarnished UI - QuickLootIE Patch": {
+    "option": "UI",
+    "value": "QuickLoot IE"
+  },
+  "Hotkey Reminder Gamepad edition": {
+    "option": "Controller",
+    "value": "TRUE"
+  },
+  "Navi cursor": {
+    "option": "Controller",
+    "value": "TRUE"
+  },
+  "Nymphs -CS": {
+    "option": "Effects",
+    "value": "NYMPHSCS"
+  }
+}

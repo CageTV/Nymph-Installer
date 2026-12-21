@@ -225,6 +225,29 @@ def plan_rules(recipe_pairs, archive_files):
     return rules, counts
 
 
+def load_option_map(path):
+    """{"Mod name": {"match": "all"|"any", "conditions": [{"option": "UI", "value": "SOULSY", "not": false}]}}.
+    A shorthand value of [{"option": .., "value": ..}] or {"option": .., "value": ..} is accepted too."""
+    if not path:
+        return {}
+    raw = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    result = {}
+    for name, spec in raw.items():
+        if name.startswith("_"):
+            continue
+        if isinstance(spec, dict) and "conditions" not in spec:
+            spec = {"conditions": [spec]}
+        elif isinstance(spec, list):
+            spec = {"conditions": spec}
+        conds = []
+        for c in spec["conditions"]:
+            if not c.get("option") or "value" not in c:
+                raise ValueError("option map entry for %s needs option and value" % name)
+            conds.append({"option": str(c["option"]), "value": str(c["value"]), "not": bool(c.get("not"))})
+        result[name] = {"conditions": conds, "match": "any" if spec.get("match") == "any" else "all"}
+    return result
+
+
 def read_load_order(profile_dir):
     path = profile_dir / "loadorder.txt"
     if not path.is_file():
@@ -414,6 +437,15 @@ def build_xml(groups, info_by_name, version, domain, mo2, esps):
             ET.SubElement(mn, "Author").text = ""
             ET.SubElement(mn, "Action").text = "Add"
             ET.SubElement(mn, "Display").text = "true"
+            if info.get("conditions"):
+                ET.SubElement(mn, "InstallConditionType").text = "1" if info.get("conditionType") == "any" else "0"
+                cnode_c = ET.SubElement(mn, "InstallConditions")
+                for cond in info["conditions"]:
+                    cn = ET.SubElement(cnode_c, "Condition")
+                    ET.SubElement(cn, "Type").text = "EnvironmentCondition"
+                    ET.SubElement(cn, "Operator").text = "1" if cond.get("not") else "0"
+                    ET.SubElement(cn, "DataToCompare").text = cond["option"]
+                    ET.SubElement(cn, "ValueToCompare").text = cond["value"]
             if info["type"] == "NexusMod":
                 ET.SubElement(mn, "NexusId").text = info["nexusModId"]
                 ET.SubElement(mn, "Domain").text = info["domain"]
@@ -466,6 +498,8 @@ def main(argv=None):
     parser.add_argument("--version", default="1.0.0", help="List version written to Settings/Guide/Version")
     parser.add_argument("--domain", default=DEFAULT_DOMAIN, help="Nexus game domain for mods without one in .meta")
     parser.add_argument("--sevenzip", help="Path to 7z.exe (default: auto-detect)")
+    parser.add_argument("--options", help="JSON file mapping mod names to installer option conditions "
+                        "(optional mods are packed even when disabled in MO2; see LIST_OPTIONS.md)")
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args(argv)
 
@@ -482,6 +516,10 @@ def main(argv=None):
     emit("Profile: %s" % profile)
     emit("Downloads: %s" % instance.downloads_dir)
 
+    option_map = load_option_map(args.options)
+    if option_map:
+        emit("Options map: %d mods tied to installer options" % len(option_map))
+
     entries = read_modlist(profile_dir)
     # modlist.txt is top-to-bottom = lowest priority first; a separator names the
     # category of the mods listed above it.
@@ -491,7 +529,7 @@ def main(argv=None):
         if entry.is_separator:
             groups.append([entry.name[: -len(MODLIST_SEPARATOR)], pending])
             pending = []
-        elif entry.enabled:
+        elif entry.enabled or entry.name in option_map:
             pending.append(entry.name)
     if pending:
         groups.append(["Core", pending])
@@ -529,6 +567,9 @@ def main(argv=None):
             excluded[name] = reason
             emit("    skipped: %s" % reason)
             continue
+        if name in option_map:
+            info["conditions"] = option_map[name]["conditions"]
+            info["conditionType"] = option_map[name]["match"]
         info_by_name[name] = info
         emit("    ok: %s, %d files matched, %d rules (%d dircopy / %d filecopy)%s" % (
             info["type"], info["matched"], len(info["rules"]),
