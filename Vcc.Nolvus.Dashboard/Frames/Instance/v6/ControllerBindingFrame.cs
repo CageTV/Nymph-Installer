@@ -53,7 +53,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Instance.v6
 
         private void LnkLblFullGuide_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            System.Diagnostics.Process.Start("https://nymphnerds.com/");
+            System.Diagnostics.Process.Start("https://nymphnerds.com/guides/controller");
         }
     }
 }

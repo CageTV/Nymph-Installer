@@ -97,7 +97,7 @@
             this.pictureBox1.Location = new System.Drawing.Point(9, 42);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(599, 469);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 4;
             this.pictureBox1.TabStop = false;
             // 
@@ -119,10 +119,9 @@
             this.label2.ForeColor = System.Drawing.Color.White;
             this.label2.Location = new System.Drawing.Point(614, 42);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(240, 49);
+            this.label2.Size = new System.Drawing.Size(250, 150);
             this.label2.TabIndex = 5;
-            this.label2.Text = "To change the layout, go into Mod Organizer 2, right click on the Mod Complete Co" +
-    "ntroller Setup and select \"Reinstall\"";
+            this.label2.Text = "Apply the Nymphs controller layout in Steam: paste steam://controllerconfig/489830/3615471212 into your browser or the Windows Run box.\r\n\r\nOr in Steam: right-click Skyrim Special Edition, Manage, Controller Layout, Browse Configs, Community, and pick Nymph's Savage World Config.";
             // 
             // LnkLblFullGuide
             // 
@@ -132,7 +131,7 @@
             this.LnkLblFullGuide.ForeColor = System.Drawing.Color.Orange;
             this.LnkLblFullGuide.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline;
             this.LnkLblFullGuide.LinkColor = System.Drawing.Color.Orange;
-            this.LnkLblFullGuide.Location = new System.Drawing.Point(848, 100);
+            this.LnkLblFullGuide.Location = new System.Drawing.Point(848, 200);
             this.LnkLblFullGuide.Name = "LnkLblFullGuide";
             this.LnkLblFullGuide.Size = new System.Drawing.Size(28, 13);
             this.LnkLblFullGuide.TabIndex = 87;
@@ -145,7 +144,7 @@
             this.label20.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label20.AutoSize = true;
             this.label20.ForeColor = System.Drawing.Color.White;
-            this.label20.Location = new System.Drawing.Point(614, 100);
+            this.label20.Location = new System.Drawing.Point(614, 200);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(238, 13);
             this.label20.TabIndex = 86;

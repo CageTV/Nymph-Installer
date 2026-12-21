@@ -280,7 +280,7 @@ namespace Vcc.Nolvus.Dashboard.Controls
 
         private void BrItmManual_Click(object sender, EventArgs e)
         {
-            System.Diagnostics.Process.Start("https://nymphnerds.com/");
+            System.Diagnostics.Process.Start("https://nymphnerds.com/guides/");
         }
 
         private async void BrItmENBManager_Click(object sender, EventArgs e)

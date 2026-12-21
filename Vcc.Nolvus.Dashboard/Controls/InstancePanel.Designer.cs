@@ -246,7 +246,7 @@
             this.BrItmENBManager.ImageSize = new System.Drawing.Size(24, 24);
             this.BrItmENBManager.ShowToolTipInPopUp = false;
             this.BrItmENBManager.SizeToFit = true;
-            this.BrItmENBManager.Text = "ENB Manager";
+            this.BrItmENBManager.Text = "Visual Preset Manager";
             this.BrItmENBManager.Click += new System.EventHandler(this.BrItmENBManager_Click);
             // 
             // BrItmOptionManager
