@@ -165,6 +165,12 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
 
         private void BtnPrevious_Click(object sender, EventArgs e)
         {
+            if (InstallerFlow.Applies)
+            {
+                InstallerFlow.Previous(InstallerFlow.Step.Summary);
+                return;
+            }
+
             if (NexusApi.ApiManager.AccountInfo != null && NexusApi.ApiManager.AccountInfo.IsPremium)
             {
                 ServiceSingleton.Dashboard.LoadFrame<CDNFrame>();

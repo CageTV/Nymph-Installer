@@ -346,6 +346,7 @@
     <Compile Include="Frames\Installer\ErrorSummaryFrame.Designer.cs">
       <DependentUpon>ErrorSummaryFrame.cs</DependentUpon>
     </Compile>
+    <Compile Include="Frames\Installer\InstallerFlow.cs" />
     <Compile Include="Frames\Installer\PageFileFrame.cs">
       <SubType>UserControl</SubType>
     </Compile>

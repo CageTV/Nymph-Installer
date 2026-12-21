@@ -246,24 +246,64 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
                 DrpDwnLstUI.SelectedIndex = 0;
             }
 
+            HideUnusedOptions();
+
             ServiceSingleton.Dashboard.Info("Options");
+        }
+
+        /* Hide the rows of options this list doesn't define (instead of showing them greyed out)
+           and move the remaining rows up so there are no gaps. */
+        private void HideUnusedOptions()
+        {
+            var Instance = ServiceSingleton.Instances.WorkingInstance;
+
+            var Rows = new List<Tuple<string, Control[]>>
+            {
+                Tuple.Create("Nudity", new Control[] { TglBtnNudity, label1, label2 }),
+                Tuple.Create("AlternateLeveling", new Control[] { TglBtnLeveling, label9, label8, BtnShowAlternateLeveling, LblALNotUsed }),
+                Tuple.Create("Gore", new Control[] { TglBtnGore, label13, label14, BtnShowGore, LblGoreNotUsed }),
+                Tuple.Create("Controller", new Control[] { TglBtnController, label16, label15, BtnShowController, LblCSNotUsed }),
+                Tuple.Create("CombatAnimation", new Control[] { DrpDwnLstCombatAnims, label3, label5, LblCANotUsed }),
+                Tuple.Create("WeaponTrail", new Control[] { TglBtnWeaponTrails, label6, label7 }),
+                Tuple.Create("UI", new Control[] { DrpDwnLstUI, label18, label17, BtnShowUI })
+            };
+
+            var Tops = Rows.Select(r => r.Item2.Min(c => c.Top)).ToList();
+            int Y = Tops[0];
+
+            for (int i = 0; i < Rows.Count; i++)
+            {
+                int Height = i + 1 < Rows.Count ? Tops[i + 1] - Tops[i] : 80;
+
+                if (!Instance.OptionsManager.OptionExists(Rows[i].Item1))
+                {
+                    foreach (var C in Rows[i].Item2)
+                    {
+                        C.Visible = false;
+                    }
+
+                    continue;
+                }
+
+                int Delta = Y - Tops[i];
+
+                foreach (var C in Rows[i].Item2)
+                {
+                    C.Top += Delta;
+                }
+
+                Y += Height;
+            }
         }
         
         private async void BtnPrevious_Click(object sender, EventArgs e)
         {
-            await ServiceSingleton.Dashboard.LoadFrameAsync<v6.PerformanceFrame>();
+            await InstallerFlow.Previous(InstallerFlow.Step.Options);
         }
 
         private void BtnContinue_Click(object sender, EventArgs e)
         {
-            if (ServiceSingleton.Instances.WorkingInstance.SettingsManager.Variant != Strings.GO)
-            {
-                ServiceSingleton.Dashboard.LoadFrameAsync<v6.DifficultyFrame>();
-            }
-            else
-            {
-                ServiceSingleton.Dashboard.LoadFrame<v6.ENBFrame>();
-            }                      
+            InstallerFlow.Next(InstallerFlow.Step.Options);
         }
 
         private void TglBtnNudity_ToggleStateChanged(object sender, ToggleStateChangedEventArgs e)
@@ -329,7 +369,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
 
         private void BtnShowController_Click(object sender, EventArgs e)
         {
-            System.Diagnostics.Process.Start("https://nymphnerds.com/");
+            System.Diagnostics.Process.Start("https://nymphnerds.com/guides/controller");
         }
         
     }

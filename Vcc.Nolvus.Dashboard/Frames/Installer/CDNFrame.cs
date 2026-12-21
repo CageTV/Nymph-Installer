@@ -65,8 +65,13 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
 
         private void BtnPrevious_Click(object sender, EventArgs e)
         {
+            if (InstallerFlow.Applies)
+            {
+                InstallerFlow.Previous(InstallerFlow.Step.CDN);
+                return;
+            }
+
             ServiceSingleton.Dashboard.LoadFrame<PageFileFrame>();
-            
         }
     }
 }

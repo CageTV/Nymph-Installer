@@ -290,12 +290,12 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
         
         private void BtnPrevious_Click(object sender, EventArgs e)
         {
-            ServiceSingleton.Dashboard.LoadFrameAsync<v6.OptionsFrame>();
+            InstallerFlow.Previous(InstallerFlow.Step.Difficulty);
         }
 
         private void BtnContinue_Click(object sender, EventArgs e)
         {
-            ServiceSingleton.Dashboard.LoadFrame<v6.ENBFrame>();            
+            InstallerFlow.Next(InstallerFlow.Step.Difficulty);
         }       
 
         private void DrpDwnLstPreset_SelectedIndexChanged(object sender, EventArgs e)

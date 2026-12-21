@@ -84,9 +84,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
             }
             else
             {
-                DrpDwnLstENB.DisplayMember = "DisplayName";
-                DrpDwnLstENB.ValueMember = "Value";
-                DrpDwnLstENB.DataSource = Choices;
+                DrpDwnLstENB.DataSource = Choices.Select(x => x.DisplayName).ToList();
                 DrpDwnLstENB.Enabled = Choices.Count > 1;
 
                 string Current = Instance.OptionsManager.GetOptionValue(EffectsOption, string.Empty);
@@ -131,9 +129,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
             bool WasLoading = Loading;
             Loading = true;
 
-            DrpDwnLstShader.DisplayMember = "DisplayName";
-            DrpDwnLstShader.ValueMember = "Value";
-            DrpDwnLstShader.DataSource = Shaders;
+            DrpDwnLstShader.DataSource = Shaders.Select(x => x.DisplayName).ToList();
             DrpDwnLstShader.Enabled = Shaders.Count > 1;
             DrpDwnLstShader.Visible = true;
             LblShader.Visible = true;
@@ -185,19 +181,12 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer.v6
 
         private void BtnPrevious_Click(object sender, EventArgs e)
         {
-            if (ServiceSingleton.Instances.WorkingInstance.SettingsManager.Variant != Strings.GO)
-            {
-                ServiceSingleton.Dashboard.LoadFrameAsync<v6.DifficultyFrame>();
-            }
-            else
-            {
-                ServiceSingleton.Dashboard.LoadFrameAsync<v6.OptionsFrame>();
-            }
+            InstallerFlow.Previous(InstallerFlow.Step.Preset);
         }
 
         private void BtnContinue_Click(object sender, EventArgs e)
         {
-            ServiceSingleton.Dashboard.LoadFrame<PageFileFrame>();
+            InstallerFlow.Next(InstallerFlow.Step.Preset);
         }
 
         private void DrpDwnLstENB_SelectedIndexChanged(object sender, EventArgs e)

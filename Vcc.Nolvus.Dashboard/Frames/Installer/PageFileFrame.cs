@@ -42,27 +42,29 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
                
         private void BtnPrevious_Click(object sender, EventArgs e)
         {
-            switch (ServiceSingleton.Instances.WorkingInstance.Name)
+            if (InstallerFlow.Applies)
             {
-                case Strings.NolvusAscension:
-                    ServiceSingleton.Dashboard.LoadFrame<v5.ENBFrame>();
-                    break;
-                default:
-                    ServiceSingleton.Dashboard.LoadFrame<v6.ENBFrame>();
-                    break;
-            }            
+                InstallerFlow.Previous(InstallerFlow.Step.PageFile);
+                return;
+            }
+
+            ServiceSingleton.Dashboard.LoadFrame<v5.ENBFrame>();
         }
 
         private void BtnContinue_Click(object sender, EventArgs e)
         {
             if (NolvusMessageBox.ShowConfirmation("Confirmation", "Page file size configuration is REALLY IMPORTANT to avoid crashes, be sure you set it up correctly. Do you want to continue?") == DialogResult.Yes)
             {
-                if (NexusApi.ApiManager.AccountInfo != null && NexusApi.ApiManager.AccountInfo.IsPremium)
+                if (InstallerFlow.Applies)
+                {
+                    InstallerFlow.Next(InstallerFlow.Step.PageFile);
+                }
+                else if (NexusApi.ApiManager.AccountInfo != null && NexusApi.ApiManager.AccountInfo.IsPremium)
                 {
                     ServiceSingleton.Dashboard.LoadFrame<CDNFrame>();
                 }
                 else
-                {                    
+                {
                     ServiceSingleton.Dashboard.LoadFrame<SummaryFrame>();
                 }
             }
@@ -71,7 +73,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
 
         private void LnkLblPageFile_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            Process.Start("https://nymphnerds.com/");
+            Process.Start(InstallerFlow.Applies ? InstallerFlow.PageFileGuide : InstallerFlow.DefaultPageFileGuide);
         }
     }
 }
