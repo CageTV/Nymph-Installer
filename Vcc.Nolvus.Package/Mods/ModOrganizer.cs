@@ -2594,7 +2594,7 @@ ccafdsse001-dwesanctuary.esm";
 
             if (Pandora != null)
             {
-                var PandoraOutput = FirstPackageMod("Nymphs -Pandora Output", "Pandora Output", "tabula rasa - Pandora OutPut");
+                var PandoraOutput = FirstPackageMod("Nymphs -Pandora Output", "Pandora Output", "Pandora output", "tabula rasa - Pandora OutPut");
                 var PandoraArgs = PandoraOutput != null ? "-o " + IniQuoted(Path.Combine(ModsDir, PandoraOutput)) : string.Empty;
 
                 Tool(Pandora, "Pandora Behaviour Engine+.exe", "Pandora Behaviour Engine+", PandoraArgs, true);
@@ -2607,7 +2607,7 @@ ccafdsse001-dwesanctuary.esm";
             // xEdit is installed as the "SSEEdit" tool mod.
             if (PackageHasMod("SSEEdit"))
             {
-                Tool("SSEEdit", "SSEEdit64.exe", "xEdit", DataArg + " -IKnowWhatImDoing", true);
+                Tool("SSEEdit", "SSEEdit64.exe", "xEdit", DataArg + " -IKnowWhatImDoing -AllowMasterFilesEdit -pseudoesl", true);
                 Tool("SSEEdit", "SSEEdit64.exe", "xEdit QAC", DataArg + " -quickautoclean", false);
             }
 
