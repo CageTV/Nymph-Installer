@@ -2613,8 +2613,8 @@ ccafdsse001-dwesanctuary.esm";
 
             if (PackageHasMod("BodySlide and Outfit Studio"))
             {
-                Tool("BodySlide and Outfit Studio", @"CalienteTools\BodySlide\BodySlide x64.exe", "BodySlide", string.Empty, true);
-                Tool("BodySlide and Outfit Studio", @"CalienteTools\BodySlide\OutfitStudio x64.exe", "Outfit Studio", string.Empty, false);
+                Tool("BodySlide and Outfit Studio", @"CalienteTools\BodySlide\BodySlide.exe", "BodySlide", string.Empty, true);
+                Tool("BodySlide and Outfit Studio", @"CalienteTools\BodySlide\OutfitStudio.exe", "Outfit Studio", string.Empty, false);
             }
 
             if (PackageHasMod("TreeLODGen")) Tool("TreeLODGen", "TreeLODGen.exe", "TreeLODGen", string.Empty, true);
