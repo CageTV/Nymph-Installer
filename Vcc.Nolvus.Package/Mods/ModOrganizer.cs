@@ -2621,6 +2621,12 @@ ccafdsse001-dwesanctuary.esm";
             if (PackageHasMod("Landscape Fixer")) Tool("Landscape Fixer", "LandscapeFixer.exe", "Landscape Fixer", string.Empty, true);
             if (PackageHasMod("Groundskeeper")) Tool("Groundskeeper", "Groundskeeper.exe", "Groundskeeper", string.Empty, true);
             if (PackageHasMod("AnvilLOD")) Tool("AnvilLOD", "AnvilLOD.App.exe", "AnvilLOD", string.Empty, true);
+            if (PackageHasMod("Faster NGIO Grass Cache")) Tool("Faster NGIO Grass Cache", "FasterNGIO.exe", "FasterNGIO", string.Empty, true);
+            if (PackageHasMod("LOOT")) Tool("LOOT", "LOOT.exe", "LOOT", "--game=\\\"Skyrim Special Edition\\\" --game-path=" + IniQuoted(Instance.SettingsManager.StockGame), true);
+
+            // TexGen (from the DynDOLOD standalone, no DynDOLOD shortcut) and xLODGen, once their tool mods are in the package.
+            if (PackageHasMod("DynDOLOD Standalone")) Tool("DynDOLOD Standalone", "TexGenx64.exe", "TexGen", DataArg + " -sse", true);
+            if (PackageHasMod("xLODGen")) Tool("xLODGen", "xLODGenx64.exe", "xLODGen", DataArg + " -sse -o:" + IniQuoted(Path.Combine(ModsDir, FirstPackageMod("Nymphs -xLODGen Output", "xLODGen Output") ?? "xLODGen Output")), true);
         }
 
         private void AddSplash()
