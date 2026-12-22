@@ -40,7 +40,7 @@ namespace Vcc.Nolvus.Package.Wabbajack
         public static ulong Compute(Stream Input, Action<int> Progress)
         {
             var Buffer = new byte[1 << 20];
-            ulong V1 = P1 + P2, V2 = P2, V3 = 0, V4 = 0 - P1;
+            ulong V1 = unchecked(P1 + P2), V2 = P2, V3 = 0, V4 = unchecked(0UL - P1);
             long Total = 0;
             long Length = Input.CanSeek ? Input.Length : 0;
             int LastPct = -1;
