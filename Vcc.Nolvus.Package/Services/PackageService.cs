@@ -237,6 +237,9 @@ namespace Vcc.Nolvus.Package.Services
 
                     Storage.Load(PackageFile);                    
 
+                    // lists built from a .wabbajack carry its directives next to the package
+                    Wabbajack.WabbajackData.Load(Storage.SelectSingleNode("InstallationManifest/Wabbajack"), Path.GetDirectoryName(PackageFile));
+
                     XmlNodeList SoftwaresNode = Storage.SelectNodes(SoftWareKey);
                     XmlNodeList CategoriesNode = Storage.SelectNodes(CategoryKey);
                     XmlNodeList Esps = Storage.SelectNodes(LoadOrderKey);

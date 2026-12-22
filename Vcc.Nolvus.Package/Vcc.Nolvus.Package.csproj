@@ -107,6 +107,10 @@
     <Compile Include="Mods\InstallableElement.cs" />
     <Compile Include="Conditions\InstallCondition.cs" />
     <Compile Include="Mods\Mod.cs" />
+    <Compile Include="Mods\WabbajackMod.cs" />
+    <Compile Include="Wabbajack\OctoDiff.cs" />
+    <Compile Include="Wabbajack\WabbajackData.cs" />
+    <Compile Include="Wabbajack\XXHash64.cs" />
     <Compile Include="Files\ModFile.cs" />
     <Compile Include="Files\WabbajackCdn.cs" />
     <Compile Include="Mods\ModOrganizer.cs" />

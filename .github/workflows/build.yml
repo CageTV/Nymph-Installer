@@ -3,8 +3,12 @@ name: Build Nymph Installer
 on:
   push:
     branches: [ main, installer-fixes ]
+    tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -89,6 +93,9 @@ jobs:
           }
           "Added $added runtime files from the release"
           if (-not (Test-Path "$out\lib\7z.exe")) { throw "lib\7z.exe is missing from the build" }
+          # BSArch reads files inside BSAs and builds the BSAs of Wabbajack lists
+          New-Item -ItemType Directory -Force -Path "$out\lib" | Out-Null
+          Copy-Item "tools-bin\BSArch.exe" "$out\lib\BSArch.exe" -Force
           Get-ChildItem $out -Filter *.exe | Select-Object Name, Length
           Compress-Archive -Path "$out\*" -DestinationPath NymphInstaller-build.zip -Force
 
@@ -96,3 +103,17 @@ jobs:
         with:
           name: NymphInstaller-${{ github.sha }}
           path: NymphInstaller-build.zip
+
+      # A version tag (v4.5.0...) publishes the build as a GitHub release
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $zip = "NymphInstaller-$($tag.TrimStart('v')).zip"
+          Copy-Item NymphInstaller-build.zip $zip
+          $notes = if (Test-Path "docs\release-notes\$tag.md") { "docs\release-notes\$tag.md" } else { $null }
+          if ($notes) { gh release create $tag $zip -R $env:GITHUB_REPOSITORY --title "Nymph Installer $($tag.TrimStart('v'))" --notes-file $notes }
+          else { gh release create $tag $zip -R $env:GITHUB_REPOSITORY --title "Nymph Installer $($tag.TrimStart('v'))" --generate-notes }

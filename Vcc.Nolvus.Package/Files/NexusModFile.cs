@@ -18,6 +18,7 @@ namespace Vcc.Nolvus.Package.Files
 
         public string NexusId { get; set; }
         public string FileId { get; set; }
+        public string FileDomain { get; set; }
 
         #endregion
 
@@ -28,12 +29,18 @@ namespace Vcc.Nolvus.Package.Files
             base.Load(Node, InstallableElement);
 
             FileId = Node["NexusFileId"].InnerText;
+            FileDomain = Node["Domain"] != null ? Node["Domain"].InnerText : string.Empty;
             NexusId = Node["NexusModId"].InnerText;
         }
 
         private string GetDomain()
         {
             var Domain = string.Empty;
+
+            if (!string.IsNullOrEmpty(FileDomain))
+            {
+                return FileDomain;
+            }
 
             if (Element is NexusMod)
             {

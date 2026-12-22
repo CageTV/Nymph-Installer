@@ -50,6 +50,10 @@ namespace Vcc.Nolvus.Package.Files
         public bool ExtractInSubdirectory { get; set; }
         public InstallableElement Element { get; set; }
         public bool RequireManualDownload { get; set; }
+        /* xxHash64 (Wabbajack hash), used when the package has no CRC32 for the file */
+        public string XXHash { get; set; }
+        /* the archive is shared with other mods: keep it after install */
+        public bool Keep { get; set; }
         public List<string> ManifestDownloadLinks { get; private set; }
         public bool HasDirectDownload
         {
@@ -78,6 +82,9 @@ namespace Vcc.Nolvus.Package.Files
             Element = InstallableElement;            
             CRC32 = Node["CRC32"].InnerText;
             DownloadLink = ResolveDownloadLink(Node["DownloadLink"].InnerText);
+
+            XXHash = Node["XXHash"] != null ? Node["XXHash"].InnerText.Trim() : string.Empty;
+            Keep = Node["Keep"] != null && System.Convert.ToBoolean(Node["Keep"].InnerText);
 
             if (Node["RequireManualDownload"] != null)
             {
@@ -280,6 +287,31 @@ namespace Vcc.Nolvus.Package.Files
                     var FileInfo = GetFileInfo();
 
                     ServiceSingleton.Logger.Log(string.Format("Checking CRC for file {0}", FileName));
+
+                    if ((CRC32 ?? string.Empty).Trim() == string.Empty && !string.IsNullOrEmpty(XXHash))
+                    {
+                        if (!FileInfo.Exists)
+                        {
+                            return false;
+                        }
+
+                        var Good = FileInfo.Length > 0 && (Size <= 0 || FileInfo.Length == Size);
+
+                        if (Good)
+                        {
+                            var Hash = Vcc.Nolvus.Package.Wabbajack.XXHash64.HashFile(FileInfo.FullName, Pct => { if (HashProgress != null) HashProgress(FileName, Pct); });
+                            ServiceSingleton.Logger.Log(string.Format("xxHash for file {0}: {1} (expected {2})", FileName, Hash, XXHash));
+                            Good = Hash == XXHash;
+                        }
+
+                        if (!Good)
+                        {
+                            ServiceSingleton.Logger.Log(string.Format("Deleting bad file {0}", FileName));
+                            Delete();
+                        }
+
+                        return Good;
+                    }
 
                     var FileCRC32 = await ServiceSingleton.Files.GetCRC32(FileInfo, HashProgress);
 
