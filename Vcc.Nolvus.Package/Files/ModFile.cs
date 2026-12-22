@@ -252,8 +252,8 @@ namespace Vcc.Nolvus.Package.Files
 
                 if (GoogleDrive.IsDriveLink(Link))
                 {
-                    Link = await GoogleDrive.Resolve(Link);
-                    ServiceSingleton.Logger.Log(string.Format("Google Drive link for {0}: {1}", FileName, Link));
+                    await GoogleDrive.Download(Link, Path.Combine(ServiceSingleton.Folders.DownloadDirectory, FileName), FileName, OnProgress);
+                    return;
                 }
 
                 if (WabbajackCdn.IsCdnLink(Link))
