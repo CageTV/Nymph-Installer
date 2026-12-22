@@ -117,7 +117,7 @@ filter_regex=false
 regex_case_sensitive=false
 regex_extended=false
 filter_scroll_to_selection=false
-style=Tabula Rasa.qss
+style=Nymphs 1.7.qss
 
 [Servers]
 size=0

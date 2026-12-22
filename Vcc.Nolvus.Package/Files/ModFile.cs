@@ -242,6 +242,13 @@ namespace Vcc.Nolvus.Package.Files
             try
             {
                 ServiceSingleton.Logger.Log(string.Format("Downloading file {0}", FileName));
+
+                if (WabbajackCdn.IsCdnLink(Link))
+                {
+                    await WabbajackCdn.Download(Link, Path.Combine(ServiceSingleton.Folders.DownloadDirectory, FileName), FileName, OnProgress);
+                    return;
+                }
+
                 await ServiceSingleton.Files.DownloadFile(Link, Path.Combine(ServiceSingleton.Folders.DownloadDirectory, FileName), OnProgress);
             }
             catch (Exception ex)

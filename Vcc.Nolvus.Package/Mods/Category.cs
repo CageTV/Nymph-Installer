@@ -37,7 +37,7 @@ namespace Vcc.Nolvus.Package.Mods
 
         public override void Load(XmlNode Node, List<InstallableElement> Elements)
         {            
-            Name = Node["Name"].InnerText;
+            Name = Node["Name"].InnerText.Trim();
             Display = true;
 
             Elements.Add(this);

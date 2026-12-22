@@ -52,6 +52,7 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Xml" />
     <Reference Include="Vcc.Nolvus.Api.Installer, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -107,6 +108,7 @@
     <Compile Include="Conditions\InstallCondition.cs" />
     <Compile Include="Mods\Mod.cs" />
     <Compile Include="Files\ModFile.cs" />
+    <Compile Include="Files\WabbajackCdn.cs" />
     <Compile Include="Mods\ModOrganizer.cs" />
     <Compile Include="Mods\MOElement.cs" />
     <Compile Include="Mods\NexusMod.cs" />

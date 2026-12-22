@@ -42,6 +42,13 @@ from nymph_vault.mo2_instance import InvalidInstanceError, open_instance, resolv
 from nymph_vault.modlist_txt import read_modlist  # noqa: E402
 
 BASE_MASTERS = {"skyrim.esm", "update.esm", "dawnguard.esm", "hearthfires.esm", "dragonborn.esm"}
+GAME_DOMAINS = {
+    "skyrim": "skyrim",
+    "skyrimse": "skyrimspecialedition",
+    "skyrimspecialedition": "skyrimspecialedition",
+    "moddingtools": "site",
+    "site": "site",
+}
 NEXUS_DOMAIN_RE = re.compile(r"nexusmods\.com/([a-z0-9]+)/mods", re.IGNORECASE)
 MODLIST_SEPARATOR = "_separator"
 DEFAULT_DOMAIN = "skyrimspecialedition"
@@ -353,7 +360,12 @@ def scan_mod(instance, name, domain_arg, caches):
     nex_id, nex_file = archive_meta.nexus_mod_id, archive_meta.nexus_file_id
     url = (archive_meta.url or "").strip()
     match = NEXUS_DOMAIN_RE.search(url) if url else None
-    domain = match.group(1).lower() if match else domain_arg
+    domain = match.group(1).lower() if match else None
+    if domain is None and archive_meta.game_name:
+        # MO2 writes the Nexus game of the download ("Skyrim" = LE, "ModdingTools" = site)
+        domain = GAME_DOMAINS.get(archive_meta.game_name.strip().lower().replace(" ", ""))
+    if domain is None:
+        domain = domain_arg
 
     if nex_id and nex_file:
         source = "nexus"
@@ -464,7 +476,7 @@ def build_xml(groups, info_by_name, version, domain, mo2, esps):
         if not xml_mods:
             continue
         cnode = ET.SubElement(categories, "Category")
-        ET.SubElement(cnode, "Name").text = cat
+        ET.SubElement(cnode, "Name").text = cat.strip()
         mnode = ET.SubElement(cnode, "Mods")
         for info in xml_mods:
             mn = ET.SubElement(mnode, "Mod")
