@@ -2629,6 +2629,58 @@ ccafdsse001-dwesanctuary.esm";
             if (PackageHasMod("xLODGen")) Tool("xLODGen", "xLODGenx64.exe", "xLODGen", DataArg + " -sse -o:" + IniQuoted(Path.Combine(ModsDir, FirstPackageMod("Nymphs -xLODGen Output", "xLODGen Output") ?? "xLODGen Output")), true);
         }
 
+        // Files that go straight into the MO2 folder, not into a mod: the Nymphs themes (stylesheets\)
+        // and the NymphNerds MO2 plugin (plugins\). The list lives on the site so it can change without
+        // a new installer build: one zip URL per line, each zip is extracted over the MO2 folder.
+        private const string RootFilesList = "https://nymphnerds.com/installer-files/mo2-root-files.txt";
+
+        private async Task InstallRootFiles(string MO2Dir)
+        {
+            try
+            {
+                string[] Urls;
+
+                using (var Client = new WebClient())
+                {
+                    ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+                    Client.Headers.Add("User-Agent", "NymphInstaller");
+                    Urls = (await Client.DownloadStringTaskAsync(RootFilesList + "?t=" + DateTime.UtcNow.Ticks))
+                        .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                        .Select(x => x.Trim())
+                        .Where(x => x.StartsWith("https://") && !x.StartsWith("#"))
+                        .ToArray();
+                }
+
+                Directory.CreateDirectory(ServiceSingleton.Folders.DownloadDirectory);
+
+                foreach (var Url in Urls)
+                {
+                    var Zip = Path.Combine(ServiceSingleton.Folders.DownloadDirectory, Path.GetFileName(new Uri(Url).LocalPath));
+
+                    try
+                    {
+                        ServiceSingleton.Logger.Log("Installing MO2 root files from " + Url);
+
+                        using (var Client = new WebClient())
+                        {
+                            Client.Headers.Add("User-Agent", "NymphInstaller");
+                            await Client.DownloadFileTaskAsync(Url, Zip);
+                        }
+
+                        await ServiceSingleton.Files.ExtractFile(Zip, MO2Dir, (s, e) => { });
+                    }
+                    catch (Exception ex)
+                    {
+                        ServiceSingleton.Logger.Log("MO2 root files from " + Url + " failed: " + ex.Message);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ServiceSingleton.Logger.Log("MO2 root files list failed: " + ex.Message);
+            }
+        }
+
         private void AddSplash()
         {
             string SplashPath = Path.Combine(ServiceSingleton.Instances.WorkingInstance.SettingsManager.InstallDir, "MO2", "splash.png");
@@ -2669,6 +2721,7 @@ ccafdsse001-dwesanctuary.esm";
                         }
 
                         AddSplash();
+                        await InstallRootFiles(Path.Combine(Instance.SettingsManager.InstallDir, "MO2"));
                     }
                     finally
                     {
