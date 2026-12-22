@@ -261,8 +261,7 @@ namespace Vcc.Nolvus.Package.Mods
 
                 return InsideBsa(Found, Parts, Next + 1);
             }
-
-
+        }
 
         private static string BSArchExe
         {
