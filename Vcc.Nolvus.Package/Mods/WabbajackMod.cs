@@ -158,12 +158,20 @@ namespace Vcc.Nolvus.Package.Mods
 
         #region Sources
 
-        private class SourceFinder
+        private class Source
+        {
+            public string Path;
+            public byte[] Bytes;
+        }
+
+        private class SourceFinder : IDisposable
         {
             private readonly WabbajackMod Mod;
             private readonly Dictionary<string, string> Roots = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            private readonly Dictionary<string, string> ArchiveFiles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             private readonly Dictionary<string, Dictionary<string, string>> Listings = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
-            private readonly Dictionary<string, string> UnpackedBsas = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            private readonly Dictionary<string, BsaReader> Bsas = new Dictionary<string, BsaReader>(StringComparer.OrdinalIgnoreCase);
+            private int TempCounter;
 
             public SourceFinder(WabbajackMod Mod)
             {
@@ -172,6 +180,7 @@ namespace Vcc.Nolvus.Package.Mods
                 for (var i = 0; i < Mod.Files.Count; i++)
                 {
                     Roots[Mod.Files[i].FileName] = Mod.ArchiveDir(i);
+                    ArchiveFiles[Mod.Files[i].FileName] = Mod.Files[i].LocationFileName;
                 }
             }
 
@@ -198,68 +207,138 @@ namespace Vcc.Nolvus.Package.Mods
                 return Files;
             }
 
-            private string Lookup(string Root, string Inner)
+            private static string Clean(string Inner)
             {
-                string Found;
-                return Listing(Root).TryGetValue(Inner.Replace('/', '\\').TrimStart('\\'), out Found) ? Found : null;
+                return Inner.Replace('/', '\\').TrimStart('\\');
             }
 
-            /* Archive (or @GAME:path) + chain of inner paths (archive -> BSA -> file) -> a file on disk */
-            public string Resolve(string Archive, string Chain)
+            private string GameFile(string Relative)
+            {
+                var Stock = Path.Combine(ServiceSingleton.Instances.WorkingInstance.SettingsManager.StockGame, Relative);
+                if (ZlpIOHelper.FileExists(Stock)) return Stock;
+
+                // files a stock game does not copy (Data\Scripts.zip...) are taken from the Steam game folder
+                try
+                {
+                    var Steam = Path.Combine(ServiceSingleton.Folders.GameDirectory, Relative);
+                    if (ZlpIOHelper.FileExists(Steam)) return Steam;
+                }
+                catch
+                {
+                }
+
+                return null;
+            }
+
+            /* Archive (or @GAME:path) + chain of inner paths (archive -> BSA/zip -> file) -> a file or its bytes */
+            public Source Resolve(string Archive, string Chain)
             {
                 var Parts = Chain.Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
+                Source Current;
+                int Next;
 
                 if (Archive.StartsWith("@GAME:"))
                 {
-                    var GameFile = Path.Combine(ServiceSingleton.Instances.WorkingInstance.SettingsManager.StockGame, Archive.Substring(6));
+                    var Game = GameFile(Archive.Substring(6));
+                    if (Game == null) return null;
+                    Current = new Source { Path = Game };
+                    Next = 0;
+                }
+                else
+                {
+                    string Root;
+                    if (!Roots.TryGetValue(Archive, out Root) || Parts.Length == 0) return null;
 
-                    if (Parts.Length == 0)
+                    string Found;
+
+                    if (Listing(Root).TryGetValue(Clean(Parts[0]), out Found))
                     {
-                        return ZlpIOHelper.FileExists(GameFile) ? GameFile : null;
+                        Current = new Source { Path = Found };
+                    }
+                    else
+                    {
+                        // names 7-Zip would not write to disk as-is: read the file straight from the archive
+                        var Bytes = SevenZipRead(ArchiveFiles[Archive], Parts[0]);
+                        if (Bytes == null) return null;
+                        Current = new Source { Bytes = Bytes };
                     }
 
-                    // a file inside a game BSA
-                    return InsideBsa(GameFile, Parts, 0);
+                    Next = 1;
                 }
 
-                string Root;
-
-                if (!Roots.TryGetValue(Archive, out Root) || Parts.Length == 0)
+                for (; Next < Parts.Length; Next++)
                 {
-                    return null;
+                    Current = Inside(Current, Parts[Next]);
+                    if (Current == null) return null;
                 }
 
-                var First = Lookup(Root, Parts[0]);
-
-                if (First == null || Parts.Length == 1)
-                {
-                    return First;
-                }
-
-                return InsideBsa(First, Parts, 1);
+                return Current;
             }
 
-            private string InsideBsa(string BsaFile, string[] Parts, int Next)
+            private Source Inside(Source Container, string Inner)
             {
-                if (BsaFile == null || !ZlpIOHelper.FileExists(BsaFile)) return null;
+                var ContainerPath = Container.Path ?? TempFile(Container.Bytes);
+                var Ext = Path.GetExtension(ContainerPath).ToLowerInvariant();
 
-                string Folder;
-
-                if (!UnpackedBsas.TryGetValue(BsaFile, out Folder))
+                if (Ext == ".bsa" || Container.Path == null && Container.Bytes.Length > 3 && Container.Bytes[0] == 'B' && Container.Bytes[1] == 'S' && Container.Bytes[2] == 'A')
                 {
-                    Folder = Path.Combine(Mod.WorkDir, "u" + UnpackedBsas.Count);
-                    UnpackBsa(BsaFile, Folder);
-                    UnpackedBsas[BsaFile] = Folder;
+                    BsaReader Bsa;
+
+                    if (!Bsas.TryGetValue(ContainerPath, out Bsa))
+                    {
+                        Bsa = BsaReader.Open(ContainerPath);
+                        Bsas[ContainerPath] = Bsa;
+                    }
+
+                    var Data = Bsa.Read(Inner);
+                    return Data == null ? null : new Source { Bytes = Data };
                 }
 
-                var Found = Lookup(Folder, Parts[Next]);
+                var FromArchive = SevenZipRead(ContainerPath, Inner);
+                return FromArchive == null ? null : new Source { Bytes = FromArchive };
+            }
 
-                if (Found == null || Next == Parts.Length - 1)
+            private string TempFile(byte[] Data)
+            {
+                var Dir = Path.Combine(Mod.WorkDir, "t");
+                EnsureDir(Dir);
+                var F = Path.Combine(Dir, (++TempCounter).ToString() + ".bin");
+                WriteAll(F, Data);
+                return F;
+            }
+
+            public void Dispose()
+            {
+                foreach (var B in Bsas.Values) B.Dispose();
+                Bsas.Clear();
+            }
+        }
+
+        /* One file out of an archive, through 7-Zip's standard output (no file names written to disk). */
+        private static byte[] SevenZipRead(string ArchivePath, string Inner)
+        {
+            if (string.IsNullOrEmpty(ArchivePath) || !ZlpIOHelper.FileExists(ArchivePath)) return null;
+
+            using (var Process = new Process())
+            {
+                Process.StartInfo.FileName = Path.Combine(ServiceSingleton.Folders.LibDirectory, "7z.exe");
+                Process.StartInfo.Arguments = string.Format("e -so -y \"{0}\" \"{1}\"", ArchivePath, Inner.Replace('/', '\\'));
+                Process.StartInfo.CreateNoWindow = true;
+                Process.StartInfo.UseShellExecute = false;
+                Process.StartInfo.RedirectStandardOutput = true;
+                Process.StartInfo.RedirectStandardError = true;
+                Process.Start();
+
+                var Err = Process.StandardError.ReadToEndAsync();
+
+                using (var Output = new MemoryStream())
                 {
-                    return Found;
-                }
+                    Process.StandardOutput.BaseStream.CopyTo(Output);
+                    Process.WaitForExit();
+                    Err.Wait();
 
-                return InsideBsa(Found, Parts, Next + 1);
+                    return Process.ExitCode == 0 ? Output.ToArray() : null;
+                }
             }
         }
 
@@ -299,12 +378,6 @@ namespace Vcc.Nolvus.Package.Mods
                     throw new Exception("BSArch failed (" + Process.ExitCode + "): " + (Text.Length > 400 ? Text.Substring(Text.Length - 400) : Text));
                 }
             }
-        }
-
-        private static void UnpackBsa(string BsaFile, string Folder)
-        {
-            EnsureDir(Folder);
-            RunBSArch(string.Format("unpack \"{0}\" \"{1}\" -q", BsaFile, Folder));
         }
 
         private static void PackBsa(string Folder, string BsaFile, long ArchiveFlags, long FileFlags)
@@ -386,9 +459,10 @@ namespace Vcc.Nolvus.Package.Mods
 
                     await PrepareDirectrory();
 
-                    var Sources = new SourceFinder(this);
                     var Failed = new List<string>();
                     var Counter = 0;
+
+                    using (var Sources = new SourceFinder(this)) {
 
                     foreach (var D in Directives.Where(x => x.Kind != 'B'))
                     {
@@ -403,7 +477,8 @@ namespace Vcc.Nolvus.Package.Mods
                                     {
                                         var Source = Sources.Resolve(D.A, D.B);
                                         if (Source == null) throw new FileNotFoundException("source not found: " + D.A + " > " + D.B);
-                                        ZlpIOHelper.CopyFile(Source, Target, true);
+                                        if (Source.Path != null) ZlpIOHelper.CopyFile(Source.Path, Target, true);
+                                        else WriteAll(Target, Source.Bytes);
                                         break;
                                     }
                                 case 'P':
@@ -412,7 +487,7 @@ namespace Vcc.Nolvus.Package.Mods
                                         if (Source == null) throw new FileNotFoundException("patch source not found: " + D.A + " > " + D.B);
                                         var Delta = WabbajackData.ReadEntry(D.C);
 
-                                        using (var Basis = OpenRead(Source))
+                                        using (var Basis = Source.Path != null ? (Stream)OpenRead(Source.Path) : new MemoryStream(Source.Bytes))
                                         using (var Output = OpenCreate(Target))
                                         {
                                             OctoDiff.Apply(Basis, Delta, Output);
@@ -433,6 +508,7 @@ namespace Vcc.Nolvus.Package.Mods
                         }
 
                         CopyingProgress(++Counter, Directives.Count);
+                    }
                     }
 
                     foreach (var D in Directives.Where(x => x.Kind == 'B'))

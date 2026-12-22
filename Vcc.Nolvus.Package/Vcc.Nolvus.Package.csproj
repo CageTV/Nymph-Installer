@@ -113,6 +113,8 @@
     <Compile Include="Wabbajack\XXHash64.cs" />
     <Compile Include="Files\ModFile.cs" />
     <Compile Include="Files\WabbajackCdn.cs" />
+    <Compile Include="Files\GoogleDrive.cs" />
+    <Compile Include="Wabbajack\BsaReader.cs" />
     <Compile Include="Mods\ModOrganizer.cs" />
     <Compile Include="Mods\MOElement.cs" />
     <Compile Include="Mods\NexusMod.cs" />
