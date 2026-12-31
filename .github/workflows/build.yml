@@ -55,7 +55,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          SYNCFUSION_FROM_RELEASE: v4.0.16
+          SYNCFUSION_FROM_RELEASE: v4.5.2
         run: |
           $dl = "$env:RUNNER_TEMP\release"
           New-Item -ItemType Directory -Force -Path $dl | Out-Null
