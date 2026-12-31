@@ -30,8 +30,12 @@ namespace Vcc.Nolvus.Dashboard.Frames.Instance
         public InstancesFrame(IDashboard Dashboard, FrameParameters Params)
             : base(Dashboard, Params)            
         {
-            InitializeComponent();            
+            InitializeComponent();
+            BtnAuthorTools = AuthorToolsMenu.Attach(this, new Point(17, 353), AnchorStyles.Bottom | AnchorStyles.Left,
+                () => BtnWabbajack_Click(this, EventArgs.Empty), () => BtnListBuilder_Click(this, EventArgs.Empty));
         }
+
+        private Vcc.Nolvus.Components.Controls.FlatButton BtnAuthorTools;
 
         public void LockButtons()
         {
@@ -41,6 +45,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Instance
             BtnPatreon.Enabled = false;
             BtnListBuilder.Enabled = false;
             BtnWabbajack.Enabled = false;
+            if (BtnAuthorTools != null) BtnAuthorTools.Enabled = false;
         }
 
         public void UnLockButtons()
@@ -51,6 +56,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Instance
             BtnPatreon.Enabled = true;
             BtnListBuilder.Enabled = true;
             BtnWabbajack.Enabled = true;
+            if (BtnAuthorTools != null) BtnAuthorTools.Enabled = true;
         }
 
         protected override void OnLoad()

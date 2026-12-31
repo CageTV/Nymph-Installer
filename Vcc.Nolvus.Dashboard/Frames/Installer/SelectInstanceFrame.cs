@@ -29,6 +29,8 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
             :base(Dashboard, Params)
         {
             InitializeComponent();
+            AuthorToolsMenu.Attach(panel1, new Point(panel1.ClientSize.Width - 40, 2), AnchorStyles.Top | AnchorStyles.Right,
+                () => BtnWabbajack_Click(this, EventArgs.Empty), () => BtnListBuilder_Click(this, EventArgs.Empty));
         }
 
         private int InstanceIndex(IEnumerable<INolvusVersionDTO> Versions)

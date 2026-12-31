@@ -389,6 +389,7 @@
     <Compile Include="Frames\Installer\LoadOrderFrame.Designer.cs">
       <DependentUpon>LoadOrderFrame.cs</DependentUpon>
     </Compile>
+    <Compile Include="Frames\AuthorToolsMenu.cs" />
     <Compile Include="Frames\Installer\SelectInstanceFrame.cs">
       <SubType>UserControl</SubType>
     </Compile>

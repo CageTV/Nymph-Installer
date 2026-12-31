@@ -119,7 +119,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(293, 27);
             this.label5.TabIndex = 2;
-            this.label5.Text = "Please select your Nymph instance.";
+            this.label5.Text = "Pick the list you want to install on the left, then press Continue.";
             // 
             // BtnContinue
             // 
@@ -151,6 +151,7 @@
             this.BtnListBuilder.TabIndex = 5;
             this.BtnListBuilder.Text = "List Builder";
             this.BtnListBuilder.UseVisualStyleBackColor = false;
+            this.BtnListBuilder.Visible = false;
             this.BtnListBuilder.Click += new System.EventHandler(this.BtnListBuilder_Click);
             // 
             // BtnWabbajack
@@ -167,6 +168,7 @@
             this.BtnWabbajack.TabIndex = 6;
             this.BtnWabbajack.Text = "Wabbajack";
             this.BtnWabbajack.UseVisualStyleBackColor = false;
+            this.BtnWabbajack.Visible = false;
             this.BtnWabbajack.Click += new System.EventHandler(this.BtnWabbajack_Click);
             // 
             // label4

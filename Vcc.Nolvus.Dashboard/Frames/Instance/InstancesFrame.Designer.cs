@@ -139,6 +139,7 @@
             this.BtnListBuilder.TabIndex = 6;
             this.BtnListBuilder.Text = "List Builder";
             this.BtnListBuilder.UseVisualStyleBackColor = false;
+            this.BtnListBuilder.Visible = false;
             this.BtnListBuilder.Click += new System.EventHandler(this.BtnListBuilder_Click);
             // 
             // BtnWabbajack
@@ -155,6 +156,7 @@
             this.BtnWabbajack.TabIndex = 7;
             this.BtnWabbajack.Text = "Wabbajack";
             this.BtnWabbajack.UseVisualStyleBackColor = false;
+            this.BtnWabbajack.Visible = false;
             this.BtnWabbajack.Click += new System.EventHandler(this.BtnWabbajack_Click);
             // 
             // InstancesFrame
