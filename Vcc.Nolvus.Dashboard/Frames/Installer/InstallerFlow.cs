@@ -1,7 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Forms;
+using Vcc.Nolvus.Api.Installer.Services;
 using Vcc.Nolvus.Core.Interfaces;
 using Vcc.Nolvus.Core.Misc;
 using Vcc.Nolvus.Core.Services;
@@ -25,6 +27,15 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
         private static readonly string[] OptionsPageOptions = { "UI", "Controller", "Nudity", "AlternateLeveling", "Gore", "CombatAnimation", "WeaponTrail" };
         private static readonly string[] DifficultyPageOptions = { "CombatScaling", "NerfPA", "Boss", "Exhaustion", "ZoneLevelIndicator" };
         private static readonly string[] PresetPageOptions = { "Effects", "Shader" };
+
+        /// <summary>
+        /// Simple install: the list is installed as it is set up on nymphnerds.com, so the
+        /// Options, Difficulty and Preset pages are not shown (their options keep the list's defaults).
+        /// The Performance page is only shown when the list has more than one variant to pick from.
+        /// </summary>
+        public static bool SimpleInstall = true;
+
+        private static bool HasVariantChoice;
 
         private static readonly Step[] Order = { Step.Performance, Step.Options, Step.Difficulty, Step.Preset, Step.PageFile, Step.CDN, Step.Summary };
 
@@ -60,6 +71,19 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
 
         public static bool IsShown(Step S)
         {
+            if (SimpleInstall)
+            {
+                switch (S)
+                {
+                    case Step.Performance:
+                        return HasVariantChoice;
+                    case Step.Options:
+                    case Step.Difficulty:
+                    case Step.Preset:
+                        return false;
+                }
+            }
+
             switch (S)
             {
                 case Step.Options:
@@ -74,6 +98,39 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
                     return IsPremium;
                 default:
                     return true;
+            }
+        }
+
+        /// <summary>First page after the install folders (PathFrame).</summary>
+        public static async Task Start()
+        {
+            var SettingsManager = Instance.SettingsManager;
+
+            if (string.IsNullOrWhiteSpace(SettingsManager.Width) || string.IsNullOrWhiteSpace(SettingsManager.Height))
+            {
+                SettingsManager.Width = Screen.PrimaryScreen.Bounds.Width.ToString();
+                SettingsManager.Height = Screen.PrimaryScreen.Bounds.Height.ToString();
+            }
+
+            HasVariantChoice = true;
+
+            try
+            {
+                var Variants = (await ApiManager.Service.Installer.GetNolvusVariants(Instance.Id))?.ToList();
+                HasVariantChoice = Variants != null && Variants.Count(x => x.Display) > 1;
+            }
+            catch (Exception Ex)
+            {
+                ServiceSingleton.Logger.Log("Could not read the list variants, showing the Performance page: " + Ex.Message);
+            }
+
+            if (IsShown(Step.Performance))
+            {
+                await Open(Step.Performance);
+            }
+            else
+            {
+                await Next(Step.Performance);
             }
         }
 
@@ -93,12 +150,18 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
         {
             int i = Array.IndexOf(Order, From) - 1;
 
-            while (i > 0 && !IsShown(Order[i]))
+            while (i >= 0 && !IsShown(Order[i]))
             {
                 i--;
             }
 
-            return Open(Order[Math.Max(i, 0)]);
+            if (i < 0)
+            {
+                ServiceSingleton.Dashboard.LoadFrame<PathFrame>();
+                return Task.CompletedTask;
+            }
+
+            return Open(Order[i]);
         }
 
         private static async Task Open(Step S)

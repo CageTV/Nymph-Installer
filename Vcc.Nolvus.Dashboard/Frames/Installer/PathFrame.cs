@@ -107,7 +107,7 @@ namespace Vcc.Nolvus.Dashboard.Frames.Installer
                     ServiceSingleton.Dashboard.LoadFrameAsync<v5.PerformanceFrame>();
                     break;
                 default:
-                    ServiceSingleton.Dashboard.LoadFrameAsync<v6.PerformanceFrame>();
+                    InstallerFlow.Start();
                     break;
             }                        
         }
